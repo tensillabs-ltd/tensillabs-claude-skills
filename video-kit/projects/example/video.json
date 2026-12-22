@@ -1,24 +1,64 @@
 {
   "theme": "night",
   "voiceover": "voice.wav",
-  "captions": { "show": true, "position": "bottom" },
-  "sfx": { "volume": 0.16 },
+  "captions": {
+    "show": true,
+    "position": "bottom"
+  },
+  "sfx": {
+    "volume": 0.16
+  },
   "followBug": true,
   "scenes": [
-    { "type": "headline", "kicker": "HR, sorted", "text": "Leave requests on *WhatsApp* at 11pm?", "transition": "fade" },
-    { "type": "headline", "cue": "here's the fix", "text": "Here's the *fix*.", "transition": "zoom", "theme": "orange" },
+    {
+      "type": "headline",
+      "kicker": "HR, sorted",
+      "text": "Leave requests on *WhatsApp* at 11pm?",
+      "transition": "fade"
+    },
+    {
+      "type": "headline",
+      "cue": "here's the fix",
+      "text": "Here's the *fix*.",
+      "transition": "zoom",
+      "theme": "orange"
+    },
     {
       "type": "list",
       "cue": "step one",
       "title": "Three steps",
       "transition": "slide",
       "items": [
-        { "text": "Staff *request* leave", "cue": "step one" },
-        { "text": "Manager *approves* in one tap", "cue": "step two" },
-        { "text": "It lands on the *shared calendar*", "cue": "step three" }
+        {
+          "text": "Staff *request* leave",
+          "cue": "step one"
+        },
+        {
+          "text": "Manager *approves* in one tap",
+          "cue": "step two"
+        },
+        {
+          "text": "It lands on the *shared calendar*",
+          "cue": "step three"
+        }
       ]
     },
-    { "type": "stat", "cue": "fourteen days", "value": "14 days", "label": "free on the *full plan*. No card needed.", "transition": "wipe", "theme": "ink" },
-    { "type": "endcard", "headline": "Leave requests, *sorted*.", "ask": "Save this for your HR lead", "transition": "slide" }
-  ]
+    {
+      "type": "stat",
+      "cue": "fourteen days",
+      "value": "14 days",
+      "label": "free on the *full plan*. No card needed.",
+      "transition": "wipe",
+      "theme": "ink"
+    },
+    {
+      "type": "endcard",
+      "headline": "Leave requests, *sorted*.",
+      "ask": "Save this for your HR lead",
+      "transition": "slide"
+    }
+  ],
+  "music": {
+    "src": "explainer-inspiring-corporate-strings-loop-pixabay-590933.mp3"
+  }
 }
