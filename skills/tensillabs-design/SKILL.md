@@ -20,7 +20,7 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 2. **Real product.** Screenshots or screen recordings from a demo workspace with made-up names. Never real customer data.
 3. **Canva or Google Slides** with the brand fonts and hex values, when code isn't available (for example in Claude Duet).
 4. **AI images (ChatGPT first, then Gemini)** only for advanced visuals code can't make: an illustration, a 3D scene, a photographic background. Prompt for the picture only. Never ask an AI tool to draw text, the logo, prices or app screens. Add those in step 1.
-5. **AI video (Google Vids, Veo)** for B-roll and talking-head clips, with no text, captions or logos in the footage.
+5. **AI video (Google Vids)** for B-roll and talking-head clips, with no text, captions or logos in the footage. Google Flow only for muted B-roll, never for a clip that speaks (its voice is poor).
 
 ## Sizes
 
