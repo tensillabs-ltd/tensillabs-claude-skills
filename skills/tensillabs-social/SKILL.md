@@ -208,7 +208,8 @@ Order of tools, cheapest and most on-brand first:
    - Keep text inside the safe zone: nothing above 230px from the top, nothing below 1440px, and keep the right 230px clear (the app's buttons sit there).
    - Burn in captions; most people watch with the sound off. The kit's captions are on-brand and highlight each word as it is said.
    - Length: 15 to 45 seconds unless the script says otherwise. YouTube Shorts must be 3 minutes or less; keep ours under 60 seconds.
-   - Music only from each platform's own licensed library, added in the app at upload, or a track licensed for commercial use (for example YouTube Audio Library) mixed in by the kit. Never a copyrighted track in the file. Sound effects stay quiet (see `tensillabs-video` section 6).
+   - Music and sound effects only from the Drive sound library in Brand Assets (`tensillabs-video` section 6a), or a sound from the platform's own library added in the app at upload. Never code-made sound, never a copyrighted track in the file. Sound effects stay quiet (see `tensillabs-video` section 6).
+   - Voice-over without Emeka: a Google Vids preset voice, taking only the audio from the export (`tensillabs-video` section 3b).
    - End on a line people will quote, then **one** ask, chosen by the type of post (`tensillabs-video` section 7): "Save this" or "Send this to…" for tips, "link in bio" for product and offer posts. "Comment a keyword" only once automatic replies are set up; until then the DM rule (drafts only) means nobody would get what they asked for.
    - Make a cover frame (1080×1920 with the title inside the centre 1080×1350, so it looks right on the grid).
 
