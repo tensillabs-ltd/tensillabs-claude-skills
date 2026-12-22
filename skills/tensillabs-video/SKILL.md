@@ -13,9 +13,9 @@ description: >-
 
 Load `tensillabs-brand` and `tensillabs-facts` first. For the script, use `ig-reel` if it is installed. Videos only come from the content calendar (see `tensillabs-social`), never as a batch of extra posts.
 
-The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` in `video-kit/`. Don't use the kit's built-in code-made sounds (`npm run sfx`): music and sound effects come only from the Drive sound library (section 6a).
+The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` in `video-kit/`. Music and sound effects come only from the Drive sound library (section 6a); the kit has no code-made sounds.
 
-**Check the kit is complete.** As of December 2026 the kit's `src/` and `scripts/` folders are not in this repo, only its README, settings, fonts and assets. If `video-kit/scripts` is missing, the kit can't run: ask Emeka to push those folders, and meanwhile use the fallback renderer in section 5.
+**Check the kit is complete.** If `video-kit/scripts` or `video-kit/src` is missing in your copy, pull the repo again; if they are still missing, use the fallback renderer in section 5 and tell Emeka.
 
 ## 1. Pick the route
 
@@ -103,16 +103,21 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 - **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
 - **Sound effects are quiet accents** from the Drive library: soft whoosh on transitions, tick or pop on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Place them on the times in the Vids captions. Not on every cut; never louder than the voice.
 - **Never make music or effects in code.** Synthesised sound is not good enough. If the library has nothing that fits, leave that sound out and tell Emeka what to add.
-- **Music** sits under the voice and drops further while someone speaks (the kit does this).
+- **Music is quiet.** The library tracks are mastered loud (some at -5 LUFS, louder than a voice), so never use a track at its own level. The kit measures the track and the voice and sets the music 12 dB under the voice in pauses and 20 dB under while someone speaks, ramping smoothly. Don't raise it. In Google Vids, CapCut or any other editor, set the music track to about 10 to 15% volume and lower it further under speech. If the music is noticeable while someone talks, it is too loud.
 - The kit sets the final loudness to -14 LUFS with peaks under -1.5 dBFS. If `check-audio` complains, fix the levels, don't post.
 
 ### 6a. The Drive sound library
 
-All music and sound effects come from Emeka's own library in the TensilLabs **Brand Assets** Drive folder, so the same good sounds are reused across videos.
+All music and sound effects come from Emeka's own library in the TensilLabs **Brand Assets** Drive folder, so the same good sounds are reused across videos. `video-kit/sound-library.json` lists every file with its folder, length and, for effects, `hitMs` (when its loudest moment comes). Pick from that list first.
+
+- **Ready to use:** effects are trimmed (no silence at either end) and peak at -3 dBFS; music is levelled to -20 LUFS with peaks under -2 dBTP, and long tracks are cut to 3 minutes with a fade.
+- **Getting the files:** download the `Music` and `SFX` folders into `~/tensillabs-sound-library/` keeping the folder names (Drive connector, or Emeka's Chrome), then give file names in `video.json`. The kit copies what it uses into the render.
+- **Adding sounds:** Emeka drops new files in Drive; before using them, trim and level them the same way and add them to `sound-library.json`.
+- **Never in the public repo.** Pixabay's licence lets us use the sounds in our videos but not share the files themselves, so the files stay in Drive and only their names go on GitHub.
 
 - **Music/** subfolders by use: `Ads`, `Explainer`, `Teaching`, `Product-demo`, `Promo-upbeat`, `Calm`, `Festive`.
 - **SFX/** subfolders by kind: `Whoosh`, `Pop-click`, `Ding-notification`, `Riser`, `Impact`, `UI-typing`, `Swipe`.
-- File names say what the sound is: `use-mood-bpm-source`, for example `explainer-calm-95bpm-pixabay.mp3` or `whoosh-soft-short.wav`.
+- File names say what the sound is: `kind-or-use-mood-source-id`, for example `explainer-inspiring-corporate-strings-loop-pixabay-590933.mp3` or `whoosh-soft-short-pixabay-230554.wav`. The number is the Pixabay ID, so the original can always be found again.
 - Each file under 10 MB, the most the Drive connector downloads (MP3 for music, short WAV or MP3 for effects).
 - Only sounds licensed for business use on social media and ads (for example Pixabay, Mixkit, YouTube Audio Library where its terms allow, or bought tracks). Note the source and licence link in `Music/LICENSES` or the file's Drive description.
 - Find files with the Drive connector (search the folder by title), download them into `projects/<slug>/`, and name the files used in the hand-over. Never pick a sound Emeka hasn't added to the library.
