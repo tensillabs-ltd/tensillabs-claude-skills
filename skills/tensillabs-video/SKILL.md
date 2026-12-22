@@ -1,0 +1,103 @@
+---
+name: tensillabs-video
+description: >-
+  Make finished TensilLabs videos (Reels, TikToks, Shorts, LinkedIn and X
+  video) end to end: script, voice-over, word timings, branded animated scenes
+  in code, captions, B-roll, product screens, transitions, music and quiet
+  sound effects, export and checks. Also decides which tool and which browser
+  to use for each part. Use for any TensilLabs video, reel, short, animation,
+  motion graphic or explainer.
+---
+
+# TensilLabs video
+
+Load `tensillabs-brand` and `tensillabs-facts` first. For the script, use `ig-reel` if it is installed. Videos only come from the content calendar (see `tensillabs-social`), never as a batch of extra posts.
+
+The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` and `npm run sfx` in `video-kit/`.
+
+## 1. Pick the route
+
+| Situation | Route |
+|---|---|
+| Claude Code with a terminal (normal) | **Kit route**: everything below |
+| Claude Duet, or no terminal | **Browser route**: Google Vids for scenes, voice and captions, using the brand fonts and colours, plus the ready-made overlays from `video-kit/out` if Emeka has rendered them. Same script, same checks |
+| Talking-head founder video | Emeka records; the kit adds captions, overlays, B-roll cut-ins and the end card around his footage (a `video` scene per cut, or overlays in an editor) |
+
+## 2. Script (before anything is made)
+
+- 20 to 40 seconds, one idea. The hook is said **and** shown in the first 1.5 seconds; no logo intro.
+- Write it as spoken British English, short sentences, numbers as words ("fourteen days"), because the voice reads it.
+- Mark scene changes in the script with `[scene: …]` notes; draft-voice ignores anything in square brackets.
+- One ask at the end (section 7). Only live features and checked prices (`tensillabs-facts`).
+- Save it as `projects/<slug>/script.txt`. Emeka approves the script before production.
+
+## 3. Voice-over
+
+In order of preference:
+
+1. **Emeka's own voice**, recorded on his phone in a quiet room. Best for trust; always for founder content.
+2. **Google Vids voice-over** (Emeka's Chrome, signed-in Google account): paste the script, pick a natural voice, export, and save the audio as `voice.mp3`.
+3. **Draft voice** (`npm run draft-voice -- projects/<slug>/script.txt`) only to time scenes and show a draft. **Never publish it.**
+
+Do not use voice-cloning or text-to-speech sites whose model licence is non-commercial (for example F5-TTS or E2-TTS demo spaces). Never clone anyone's voice without their written permission.
+
+### Timing: why picture and voice never drift
+
+Every scene, caption and sound effect is placed on the moment a word is **actually said in the final voice file**, not on the script. The kit times the words with Whisper, or takes a caption file from Google Vids, CapCut or YouTube (`"subtitles": "captions.srt"` in `video.json`). Rules:
+
+- Time from the **final** voice-over. If it is re-recorded, trimmed or sped up, delete `words.json` and build again.
+- Never stretch or trim the voice inside the kit after timing.
+- If a caption file and Whisper disagree, trust Whisper for timing and the checked script for spelling.
+
+## 4. Visuals: which tool for which part
+
+Cheapest and most on-brand first. Move down only when the one above can't do it.
+
+| Need | Tool |
+|---|---|
+| Text, lists, numbers, prices, captions, transitions, end card, logo | **Video kit scenes** (code). Always; never ask an AI tool to draw text or the logo |
+| Icons and simple diagrams | **SVG** in an `svg` scene (world icons and simple line art drawn in code) |
+| The product | **Real screenshots or screen recordings** of a demo workspace with made-up names, in `image` (`frame: "phone"` or `"card"`) or `video` scenes. Never real customer data |
+| People, offices, Lagos streets, hands on phones | **AI B-roll**: Veo in Google Vids or Gemini first, then other tools. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder |
+| A hero still (3D, illustration) | ChatGPT image, then Gemini. Picture only; add any words in the kit |
+| Music | Best: leave it out of the file and add a sound from Instagram or TikTok's own library when posting. Otherwise only tracks licensed for commercial use (YouTube Audio Library, bought tracks) in `video.json` |
+
+**Which browser:** Emeka's Chrome (Claude in Chrome) for anything signed in: Google Vids, Gemini, Veo, ChatGPT, Meta Business Suite, TikTok Studio, LinkedIn, X. Claude's own browser for public research and free tools. If a site shows a bot check or sign-in, stop and ask Emeka (as in `tensillabs-social`).
+
+## 5. Build
+
+1. Put the voice-over, screenshots, B-roll and music in `projects/<slug>/`.
+2. Write `video.json`. Start from `projects/example/video.json`. Give each scene a `cue` phrase from the script so it lands on the word. Change scene every 2 to 5 seconds; a scene longer than 6 seconds needs movement (list items on cues, a screen recording, B-roll).
+3. `npm run video -- projects/<slug> --draft` and read what it prints. Fix every "Check these" line: usually a cue that was not heard.
+4. Open `projects/<slug>/words.json` and check names and numbers. Fix with `npm run timings -- … --fix "wrong=Right"`, then build again.
+5. Look at every still in `out/frames/` (use the Read tool on the PNGs), then the full render: `npm run video -- projects/<slug>`.
+
+## 6. Captions and sound
+
+- **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
+- **Sound effects are quiet accents:** soft whoosh on transitions, tick on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Not on every cut; never louder than the voice.
+- **Music** sits under the voice and drops further while someone speaks (the kit does this).
+- The kit sets the final loudness to -14 LUFS with peaks under -1.5 dBFS. If `check-audio` complains, fix the levels, don't post.
+
+## 7. The ask at the end (one per video)
+
+| Video | Ask |
+|---|---|
+| Useful tips (most videos) | "Save this" or "Send this to your HR lead". Saves and shares grow reach |
+| Product or offer | "Start your free trial: link in bio" |
+| A free guide or template | "Comment LEAVE and we'll send it". **Only once automatic replies are set up** (Instagram's own auto-reply or ManyChat, set up by Emeka). Until then, use "link in bio" |
+
+Put the ask on the end card (`ask`) and in the caption. Never more than one ask, never "like, comment, share and follow".
+
+## 8. Checks before handing over
+
+- [ ] Hook shown and said in the first 1.5 seconds; on-screen text matches the voice.
+- [ ] Every claim and price true today (`tensillabs-facts`); no payment-pain angle; only live features.
+- [ ] Brand: right fonts, one orange highlight per scene, original logo on the end card, no AI-drawn text, no real customer data.
+- [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, right 230px clear).
+- [ ] Captions spell TensilLabs and numbers correctly.
+- [ ] `check-audio` says OK; the voice is clearly louder than music and effects.
+- [ ] One ask; the post caption is written with `ig-caption` and checked with `ig-human`.
+- [ ] Draft voice not used in the final version.
+
+Hand Emeka the MP4, two or three stills, the caption and the planned post time, and wait for approval before scheduling (`tensillabs-social` section 8). Save the project folder (without `out/`) so the video can be remade.
