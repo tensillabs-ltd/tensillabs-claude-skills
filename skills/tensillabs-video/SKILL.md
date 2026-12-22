@@ -32,6 +32,7 @@ The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its 
 - Write it as spoken British English, short sentences, numbers as words ("fourteen days"), because the voice reads it.
 - Mark scene changes in the script with `[scene: …]` notes; draft-voice ignores anything in square brackets.
 - One ask at the end (section 7). Only live features and checked prices (`tensillabs-facts`).
+- Check the script against the platform skills it's going to: `viral-tiktok-content`, `viral-youtube-shorts` and `viral-instagram-reels` (first 3 seconds, on-screen hook for sound-off viewers, a last beat that loops back). Where they differ from this skill, this skill wins.
 - Save it as `projects/<slug>/script.txt`. Emeka approves the script before production.
 
 ## 3. Voice-over
