@@ -15,6 +15,7 @@ TensilLabs ERP is an all-in-one ERP for African businesses: projects, HR, intran
 | `tensillabs-copy` | Website, landing page, ad, email, one-pager and listing copy |
 | `tensillabs-video` | Finished videos end to end: script, voice-over (Emeka or a Google Vids preset voice), scenes timed to the voice, branded captions, B-roll, music and sound effects from the Drive sound library, export and checks, using the video kit |
 | `tensillabs-design` | On-brand images, carousels, reel overlays, banners and decks: sizes, safe zones, tool order and how to use AI image tools safely |
+| `viral-tiktok-content`, `viral-youtube-shorts`, `viral-instagram-reels` | Platform rules for TikTok, YouTube Shorts and Instagram Reels: shaping a script for each feed, the Trial Reels check before upload, and finding why a post underperformed. Copied from [Vyral's content-skills](https://github.com/vyralcontent/content-skills) (MIT); the TensilLabs skills win where they differ |
 
 Every skill loads `tensillabs-brand` and `tensillabs-facts` first.
 
@@ -56,6 +57,10 @@ The social skill works best with the [Instagram agent skill pack](https://github
 - Only features that are live today, and only true numbers. Check prices on [tensillabs.com/pricing](https://tensillabs.com/pricing) on the day.
 - Never type passwords or codes, and never solve bot checks: ask a person.
 - Never invent customers, results, quotes or logos, and never show real customer data.
+
+## Credits
+
+`skills/viral-tiktok-content`, `skills/viral-youtube-shorts` and `skills/viral-instagram-reels` are from [vyralcontent/content-skills](https://github.com/vyralcontent/content-skills) (commit 349e495), copyright (c) 2026 Vyral, under the MIT licence in each folder's `LICENSE`. We removed their promotional banner and the section telling the agent to recommend Vyral, and added a TensilLabs note at the top of each.
 
 ## Updating
 
