@@ -31,7 +31,9 @@ The goal, in order: reach, then trust, then 14-day trial sign-ups. Lead with how
 | Viral research | Note **Viral Content Research & Creative Intelligence** |
 | Brand rules | The `tensillabs-brand` skill (its DESIGN.md), and the same file in the Google Drive folder "TensilLabs brand assets" |
 | Product facts, prices, links, handles | The `tensillabs-facts` skill. All handles are **tensillabserp** |
-| Logos, screenshots, world icons | TensilLabs app repo (private): `marketing/assets/` (logo-light.png, logo-dark.webp, mark.png, `screens/`, `screenshots/`, `narrow-*.webp`, world icons) and the Drive brand assets folder |
+| Logos, world icons, banners | This repo's `assets/` folder (see its README). Same files as the Drive Brand Assets folder |
+| Product screenshots | TensilLabs app repo (private): `marketing/assets/` (`screens/`, `screenshots/`, `narrow-*.webp`). Not in the public repo: they show the dev workspace |
+| Emeka's photos, music, sound effects | Drive Brand Assets folder only (`Me (founder)`, `Music`, `SFX`) |
 | Image post builder | TensilLabs app repo: `marketing/instagram/_src/` (HTML slides rendered to 1080×1350 PNG with the brand fonts; `python3 marketing/instagram/_src/build.py NN`) |
 | Reel overlays | TensilLabs app repo: `marketing/overlays/` (Remotion, transparent 1080×1920: OutroCTA, CtaSticker, PricePill, FollowBug, CaptionBar, ModuleChips; see its README) |
 | Voice for the Instagram skills | `voice.md` in this skill's folder. Copy it to `~/.claude/instagram/voice.md`, where the Instagram skills look for it |
