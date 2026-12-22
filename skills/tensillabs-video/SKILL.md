@@ -13,7 +13,7 @@ description: >-
 
 Load `tensillabs-brand` and `tensillabs-facts` first. For the script, use `ig-reel` if it is installed. Videos only come from the content calendar (see `tensillabs-social`), never as a batch of extra posts.
 
-The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` and `npm run sfx` in `video-kit/`.
+The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` in `video-kit/`. Don't use the kit's built-in code-made sounds (`npm run sfx`): music and sound effects come only from the Drive sound library (section 6a).
 
 **Check the kit is complete.** As of December 2026 the kit's `src/` and `scripts/` folders are not in this repo, only its README, settings, fonts and assets. If `video-kit/scripts` is missing, the kit can't run: ask Emeka to push those folders, and meanwhile use the fallback renderer in section 5.
 
@@ -39,7 +39,7 @@ The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its 
 In order of preference:
 
 1. **Emeka's own voice**, recorded on his phone in a quiet room. Best for trust; always for founder content.
-2. **Google Vids voice-over** (Emeka's Chrome, signed-in Google account): paste the script, pick a natural voice, export, and save the audio as `voice.mp3`.
+2. **Google Vids voice-over**: the AI voiceover panel's preset voices (see 3b).
 3. **Draft voice** (`npm run draft-voice -- projects/<slug>/script.txt`) only to time scenes and show a draft. **Never publish it.**
 
 **Never use Google Flow (Veo) for a clip that speaks.** Its voice is poor. Every voice in a TensilLabs video comes from Emeka's own recording or Google Vids.
@@ -53,6 +53,14 @@ Google Vids can't clone a voice: its voice-over has preset voices only, none wit
 3. Insert each clip into its own scene, in order. Make muted B-roll in the same panel with no photo attached.
 4. **File > Export to Drive.** The exported MP4 carries Vids' captions as a subtitle track: `ffmpeg -i export.mp4 -map 0:s:0 captions.srt`. Check that every scene has lines. Vids only captions clips it has transcribed, so time any gaps from the pauses in the audio (`ffmpeg -af silencedetect=noise=-35dB:d=0.3`).
 5. The Drive connector downloads files up to 10 MB, so export a long video in parts of about 30 seconds (delete the other scenes, export, then undo).
+
+### 3b. Voice-over with a Vids preset voice
+
+1. New portrait vid, **Voiceover** panel. Type the whole script into one scene and pick the voice. Feron and Zemi (English, Cape Town, low pitch) suit TensilLabs; to compare two voices, put the same script in a second scene with the other voice.
+2. Turn on captions (any style), then **File > Export to Drive**.
+3. Take **only the audio and the captions** from the export: `ffmpeg -i export.mp4 -vn -ac 1 voice.wav` and `ffmpeg -i export.mp4 -map 0:s:0 captions.srt`. The Vids picture is a blank white page: never use it in the video. The graphics, B-roll and captions are ours, laid over this voice.
+4. Read the captions: if Vids heard "Tensi Labs" or a wrong name, the voice probably said it unclearly, so pick the other voice or respell the word in the script. Ask Emeka to listen once before the final mix, because Claude can't hear audio.
+5. Time every scene from these captions and the pauses in the voice (section "Timing").
 
 Do not use voice-cloning or text-to-speech sites whose model licence is non-commercial (for example F5-TTS or E2-TTS demo spaces). Never clone anyone's voice without their written permission.
 
@@ -76,27 +84,38 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 | The product | **Real screenshots or screen recordings** of a demo workspace with made-up names, in `image` (`frame: "phone"` or `"card"`) or `video` scenes. Never real customer data |
 | People, offices, Lagos streets, hands on phones | **AI B-roll**: Google Vids or Gemini first, then other tools. Google Flow only for **muted** B-roll, if nothing else works: strip its audio. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder |
 | A hero still (3D, illustration) | ChatGPT image, then Gemini. Picture only; add any words in the kit |
-| Music | Best: leave it out of the file and add a sound from Instagram or TikTok's own library when posting. Otherwise only tracks licensed for commercial use (YouTube Audio Library, bought tracks) in `video.json` |
+| Music and sound effects | Only from the Drive sound library (section 6a), or a sound added from Instagram or TikTok's own library when posting. Never generated in code, never a track that isn't licensed for business use |
 
 **Which browser:** Emeka's Chrome (Claude in Chrome) for anything signed in: Google Vids, Gemini, Veo, ChatGPT, Meta Business Suite, TikTok Studio, LinkedIn, X. Claude's own browser for public research and free tools. If a site shows a bot check or sign-in, stop and ask Emeka (as in `tensillabs-social`).
 
 ## 5. Build
 
-1. Put the voice-over, screenshots, B-roll and music in `projects/<slug>/`.
+1. Put the voice-over, screenshots, B-roll, and the music and effects picked from the Drive sound library (section 6a) in `projects/<slug>/`.
 2. Write `video.json`. Start from `projects/example/video.json`. Give each scene a `cue` phrase from the script so it lands on the word. Change scene every 2 to 5 seconds; a scene longer than 6 seconds needs movement (list items on cues, a screen recording, B-roll).
 3. `npm run video -- projects/<slug> --draft` and read what it prints. Fix every "Check these" line: usually a cue that was not heard.
 4. Open `projects/<slug>/words.json` and check names and numbers. Fix with `npm run timings -- … --fix "wrong=Right"`, then build again.
 5. Look at every still in `out/frames/` (use the Read tool on the PNGs), then the full render: `npm run video -- projects/<slug>`.
 
-**Fallback renderer.** Where the kit can't run, render the same scenes with Python: an SVG per frame (CairoSVG, with the brand fonts from `public/fonts` converted to TTF), composited over the talking clips and B-roll and piped to ffmpeg at 1080x1920, 30 fps. Mix the voice, ducked music (`sidechaincompress`) and effects with ffmpeg, then normalise to -14 LUFS with peaks under -1.5 dBTP.
+**Fallback renderer.** Where the kit can't run, render the same scenes with Python: an SVG per frame (CairoSVG, with the brand fonts from `public/fonts` converted to TTF), composited over the talking clips and B-roll and piped to ffmpeg at 1080x1920, 30 fps. Mix the voice, the library music ducked under it (`sidechaincompress`) and the library effects with ffmpeg, then normalise to -14 LUFS with peaks under -1.5 dBTP.
 
 ## 6. Captions and sound
 
 - **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
-- **Sound effects are quiet accents:** soft whoosh on transitions, tick on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Not on every cut; never louder than the voice.
-- If the session can't reach a free sound library, make the music bed and effects in code (synthesised, so nothing to license), keep them quiet, and say so when handing over.
+- **Sound effects are quiet accents** from the Drive library: soft whoosh on transitions, tick or pop on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Place them on the times in the Vids captions. Not on every cut; never louder than the voice.
+- **Never make music or effects in code.** Synthesised sound is not good enough. If the library has nothing that fits, leave that sound out and tell Emeka what to add.
 - **Music** sits under the voice and drops further while someone speaks (the kit does this).
 - The kit sets the final loudness to -14 LUFS with peaks under -1.5 dBFS. If `check-audio` complains, fix the levels, don't post.
+
+### 6a. The Drive sound library
+
+All music and sound effects come from Emeka's own library in the TensilLabs **Brand Assets** Drive folder, so the same good sounds are reused across videos.
+
+- **Music/** subfolders by use: `Ads`, `Explainer`, `Teaching`, `Product-demo`, `Promo-upbeat`, `Calm`, `Festive`.
+- **SFX/** subfolders by kind: `Whoosh`, `Pop-click`, `Ding-notification`, `Riser`, `Impact`, `UI-typing`, `Swipe`.
+- File names say what the sound is: `use-mood-bpm-source`, for example `explainer-calm-95bpm-pixabay.mp3` or `whoosh-soft-short.wav`.
+- Each file under 10 MB, the most the Drive connector downloads (MP3 for music, short WAV or MP3 for effects).
+- Only sounds licensed for business use on social media and ads (for example Pixabay, Mixkit, YouTube Audio Library where its terms allow, or bought tracks). Note the source and licence link in `Music/LICENSES` or the file's Drive description.
+- Find files with the Drive connector (search the folder by title), download them into `projects/<slug>/`, and name the files used in the hand-over. Never pick a sound Emeka hasn't added to the library.
 
 ## 7. The ask at the end (one per video)
 
@@ -116,6 +135,7 @@ Put the ask on the end card (`ask`) and in the caption. Never more than one ask,
 - [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, right 230px clear).
 - [ ] Captions spell TensilLabs and numbers correctly.
 - [ ] `check-audio` says OK; the voice is clearly louder than music and effects.
+- [ ] Music and effects come from the Drive sound library; nothing generated in code; no Vids white frames in the picture.
 - [ ] One ask; the post caption is written with `ig-caption` and checked with `ig-human`.
 - [ ] Draft voice not used in the final version.
 
