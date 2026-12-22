@@ -13,7 +13,7 @@ TensilLabs ERP is an all-in-one ERP for African businesses: projects, HR, intran
 | `tensillabs-social` | The social media agent: reads the content calendar, researches the niche, makes reels, carousels and images, schedules on Instagram, TikTok, YouTube Shorts, LinkedIn and X, handles comments, and learns from results |
 | `tensillabs-blog` | Blog posts for tensillabs.com/blog: topic and search intent, sourced research, front matter, structure and the publish checklist |
 | `tensillabs-copy` | Website, landing page, ad, email, one-pager and listing copy |
-| `tensillabs-video` | Finished videos end to end: script, voice-over, scenes timed to the voice, branded captions, B-roll, quiet sound effects, export and checks, using the video kit |
+| `tensillabs-video` | Finished videos end to end: script, voice-over (Emeka or a Google Vids preset voice), scenes timed to the voice, branded captions, B-roll, music and sound effects from the Drive sound library, export and checks, using the video kit |
 | `tensillabs-design` | On-brand images, carousels, reel overlays, banners and decks: sizes, safe zones, tool order and how to use AI image tools safely |
 
 Every skill loads `tensillabs-brand` and `tensillabs-facts` first.
