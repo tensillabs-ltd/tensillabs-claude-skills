@@ -1,0 +1,13 @@
+node_modules
+out
+public/projects
+projects/*/out
+projects/*/_library
+projects/*/*.wav
+projects/*/*.mp3
+projects/*/*.mp4
+projects/*/*.mov
+projects/*/words.json
+!projects/example/words.json
+public/assets/logo.svg
+public/assets/logo-dark.svg
