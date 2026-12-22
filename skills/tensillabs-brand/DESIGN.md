@@ -2,7 +2,7 @@
 
 How TensilLabs looks, sounds and presents itself in marketing and sales: websites, social posts, ads, pitch and sales decks, one-pagers, proposals, email and print.
 
-This guide is self-contained. Everything needed to produce on-brand material is written here: names, colours as hex values, typefaces, sizes, layout rules, imagery and voice. Brand files such as the logo and world icons are referred to by name and description, so they can be supplied with this guide in whatever form a project needs.
+This guide is self-contained. Everything needed to produce on-brand material is written here: names, colours as hex values, typefaces, sizes, layout rules, imagery and voice. Brand files such as the logo and world icons are referred to by name and description, so they can be supplied with this guide in whatever form a project needs. The files themselves are in this repo's `assets/` folder.
 
 ---
 
