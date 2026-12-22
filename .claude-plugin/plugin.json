@@ -1,7 +1,7 @@
 {
   "name": "tensillabs",
-  "description": "TensilLabs ERP skills for Claude: brand guide (DESIGN.md), checked product facts, social media agent, blog, marketing copy and on-brand design.",
-  "version": "1.0.0",
+  "description": "TensilLabs ERP skills for Claude: brand guide (DESIGN.md), checked product facts, social media agent, video workflow and kit, blog, marketing copy and on-brand design.",
+  "version": "1.1.0",
   "author": {
     "name": "TensilLabs (iDegin Technologies Ltd)",
     "url": "https://tensillabs.com"
@@ -9,5 +9,14 @@
   "homepage": "https://github.com/tensillabs-ltd/tensillabs-claude-skills",
   "repository": "https://github.com/tensillabs-ltd/tensillabs-claude-skills",
   "license": "MIT",
-  "keywords": ["tensillabs", "brand", "social media", "blog", "copywriting", "design", "marketing"]
+  "keywords": [
+    "tensillabs",
+    "brand",
+    "social media",
+    "blog",
+    "copywriting",
+    "design",
+    "marketing",
+    "video"
+  ]
 }

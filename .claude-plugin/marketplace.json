@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "tensillabs",
-      "description": "Brand guide, product facts, social media agent, blog, copy and design skills for TensilLabs ERP.",
+      "description": "Brand guide, product facts, social media agent, video workflow and kit, blog, copy and design skills for TensilLabs ERP.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/tensillabs-ltd/tensillabs-claude-skills"
