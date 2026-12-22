@@ -74,6 +74,8 @@ The three `viral-*` skills are copied into this repo from Vyral's content-skills
 
 If a skill above is not installed where you are running, follow its purpose by hand and say in your report that it was missing.
 
+The `ig-*` skills and their scripts (`ig-human`'s `detect.py` and `humanize.py`, `ig-reel`'s `hookscore.py`) come from the Instagram skill pack in the README's "Recommended companions". Install it in Claude Code. In a cloud session where it isn't installed, don't go looking for the scripts: do the check by hand (score the hook against `ig-reel`'s formulas; strip AI tells such as em dashes, "it's not X, it's Y", lists of three, hype words and same-length sentences) and say so in the report.
+
 ### Free web tools
 
 | Tool | Use it for |
@@ -137,6 +139,10 @@ Do these in order. Stop and report if any step fails.
 - **Carousels:** Tuesday or Thursday. Instagram and LinkedIn (as a document post) at **1:00pm Lagos time**.
 - **Single images:** when the calendar asks for one. Instagram, LinkedIn and X.
 - **Stories:** daily on posting days, using `ig-story`. Share every new post to Stories within the hour.
+- **LinkedIn native post:** one a week, Wednesday at 8:00am Lagos time (the other weekday mornings carry the reshared shorts). A text post written for LinkedIn in Emeka's own voice (a founder story, a lesson from building TensilLabs, what customers ask), not a reshared reel. Draft it with `social-content`, no link in the main text. It goes on the TensilLabs ERP page unless Emeka says he'll post it from his own profile.
+- **Lead magnet:** one a week. Turn a checklist carousel (for example the resumption checklist or the new-hire checklist) into a free PDF that people ask for in the comments. Use "Comment CHECKLIST" only once automatic replies are set up (`tensillabs-video` section 7); until then, "link in bio" on Instagram and the link in the first comment on LinkedIn. Emeka shares the file or the link; never make a public link yourself.
+- **Who each post is for:** alternate between buyers (owners and HR leads) and supporters (staff, other founders, the wider Nigerian tech crowd), so the feed isn't only selling.
+- The LinkedIn post and the lead magnet go on the calendar as tasks like any other post; draft them for Emeka in the monthly plan (section 11).
 - The time on each task wins over this list. Lagos time is WAT (UTC+1), with no daylight saving. Always check a scheduler's time zone before saving.
 
 ---
@@ -173,7 +179,8 @@ Before a post goes to **In review**, score it. Every line must pass, or you fix 
 
 | Check | Pass means |
 |---|---|
-| Hook | `ig-reel` hook score is 8/10 or more (`hookscore.py` in Claude Code), and it would stop the scroll of an SME owner in 2 seconds with the sound off |
+| Hook | `ig-reel` hook score is 8/10 or more (`hookscore.py` if the pack is installed, otherwise scored by hand), and it would stop the scroll of an SME owner in 2 seconds with the sound off |
+| Open loops | Every beat answers the last "wait, what?" or opens a new one, and the last loop closes before the ask (`tensillabs-video` section 2) |
 | Evidence | Based on at least one current niche reference from section 5, named in the task |
 | One idea | The whole post makes one point that you can say in one sentence |
 | Specific | Real situations, real Naira figures, named roles ("your HR lead"), not general advice anyone could post |
@@ -181,7 +188,7 @@ Before a post goes to **In review**, score it. Every line must pass, or you fix 
 | Problem and payoff | Shows how TensilLabs solves a real problem or makes or saves money, not a feature list |
 | Ending | Ends on a quotable line, then one soft call to action |
 | Looks | Passes the brand check (7.6) and the contrast checker, sharp at full size, text readable on a phone, nothing in the unsafe zones |
-| Sounds human | Passes `ig-human` with no flags |
+| Sounds human | Passes `ig-human` with no flags, or the hand check in section 2 if it isn't installed |
 | Better than the references | Put it next to the best niche reference. If ours is clearly weaker, it is not ready |
 
 If a post fails twice, stop, write down why, and ask Emeka rather than hand in something weak.
@@ -212,6 +219,8 @@ Order of tools, cheapest and most on-brand first:
    - Duet: Google Vids or CapCut web. Import our rendered overlays from Drive. If no overlays exist for this post yet, write down exactly which overlay and props are needed and leave it for a Claude Code session.
 5. **Reel rules:**
    - Hook in the first 2 seconds, in words and on screen.
+   - Open loops on every beat: each line answers the last question or opens the next, and the last loop closes before the ask (`tensillabs-video` section 2).
+   - Every B-roll clip portrait (check with `ffprobe`); a landscape clip is remade or cropped (`tensillabs-video` section 4).
    - Keep text inside the safe zone: nothing above 230px from the top, nothing below 1440px, and keep the right 230px clear (the app's buttons sit there).
    - Burn in captions; most people watch with the sound off. The kit's captions are on-brand and highlight each word as it is said.
    - Length: 15 to 45 seconds unless the script says otherwise. YouTube Shorts must be 3 minutes or less; keep ours under 60 seconds.
@@ -240,7 +249,7 @@ Order of tools, cheapest and most on-brand first:
 From the `tensillabs-brand` skill (DESIGN.md section 10):
 
 - Original logo, untouched, with clear space, on a suitable background. Never retype the wordmark.
-- One orange highlight per view. The main call to action is Ink.
+- One orange highlight per view. The main call to action is Ink. In a video, the orange word in the burned-in captions doesn't count: it is the caption style, only the word being said is orange, and the scene keeps its own one highlight.
 - Headlines in Schibsted Grotesk, body in Geist.
 - Text passes contrast. Orange text under 24px is Brand 700 `#C2410C`.
 - Plain British English, outcome first, no jargon, no hype words ("revolutionary", "seamless", "game-changing").
@@ -251,7 +260,7 @@ From the `tensillabs-brand` skill (DESIGN.md section 10):
 ### 7.7 Words (every caption, script, comment, reply)
 
 1. Write with `ig-caption` (or `social-content` for LinkedIn and X).
-2. Run `ig-human` on it. In Claude Code also run its scripts (`detect.py`, `humanize.py`) and `ig-reel`'s `hookscore.py` on hooks. Fix anything they flag.
+2. Run `ig-human` on it. Where the pack is installed, also run its scripts (`detect.py`, `humanize.py`) and `ig-reel`'s `hookscore.py` on hooks. Where it isn't, do the hand check in section 2. Fix anything they flag.
 3. Per platform:
    - **Instagram:** hook in the first 125 characters; 3 to 5 specific hashtags at the end; alt text for every image.
    - **TikTok:** short caption, 3 to 5 hashtags, the hook repeated as on-screen text.
@@ -262,8 +271,9 @@ From the `tensillabs-brand` skill (DESIGN.md section 10):
 
 ### 7.8 Hand it in
 
-1. Save files: repo folder `marketing/instagram/NN-slug/` (Claude Code) and the Drive folder "TensilLabs social posts / Month Year / NN-slug". Attach the final files to the calendar task.
-2. Move the task to **In review**. Tell Emeka what to check: watch once with sound off and once with sound on, on a phone.
+1. Save files: repo folder `marketing/instagram/NN-slug/` (Claude Code) and the Drive folder "TensilLabs social posts / Month Year / NN-slug". Create the month folder if it isn't there. The Drive connector uploads only up to about 7.5 MB, so upload the cover, stills and `caption.md` yourself and ask Emeka to drag the full MP4 in.
+2. Attach the cover and the final files to the calendar task. If an attachment doesn't take (the cover didn't attach on the first test reel), put the Drive links in the task instead and say so in your report.
+3. Move the task to **In review**. Tell Emeka what to check: watch once with sound off and once with sound on, on a phone.
 
 ---
 
@@ -339,7 +349,7 @@ If a platform has no TensilLabs account, or you cannot reach it, skip it, tell E
   - Check the Competitor Watchlist (look, never touch).
   - `ig-plan` for the week inside the calendar, and confirm next week's scripts still fit dates, holidays and news.
   - Write the week's lesson in the log.
-- **Monthly:** `ig-viral` for fresh evidence, `ig-profile` to re-score the profile, and draft next month's calendar tasks (status Script ready) for Emeka to approve.
+- **Monthly:** `ig-viral` for fresh evidence, `ig-profile` to re-score the profile, and draft next month's calendar tasks (status Script ready), including the weekly LinkedIn post and lead magnet, for Emeka to approve.
 
 ---
 
