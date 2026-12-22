@@ -15,6 +15,8 @@ Load `tensillabs-brand` and `tensillabs-facts` first. For the script, use `ig-re
 
 The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` in `video-kit/`. Music and sound effects come only from the Drive sound library (section 6a); the kit has no code-made sounds.
 
+If the `tensillabs` plugin isn't installed where you're running, read the skills straight from the GitHub repo; that's expected in cloud sessions.
+
 **Check the kit is complete.** If `video-kit/scripts` or `video-kit/src` is missing in your copy, pull the repo again; if they are still missing, use the fallback renderer in section 5 and tell Emeka.
 
 ## 1. Pick the route
@@ -23,7 +25,7 @@ The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its 
 |---|---|
 | Claude Code with a terminal (normal) | **Kit route**: everything below |
 | Claude Duet, or no terminal | **Browser route**: Google Vids for scenes, voice and captions, using the brand fonts and colours, plus the ready-made overlays from `video-kit/out` if Emeka has rendered them. Same script, same checks |
-| Cloud session where the kit can't run (no browser download for Remotion, blocked hosts) | **Fallback renderer** (section 5): an SVG per frame drawn with Python, composited over the clips with ffmpeg. Same scenes, same checks |
+| Cloud session (Claude Duet threads and other hosted sessions) | **Fallback renderer** (section 5): an SVG per frame drawn with Python, composited over the clips with ffmpeg. Same scenes, same checks. Go straight to it: Remotion can't download its browser there, so don't spend time trying the kit |
 | Talking-head founder video | Emeka records, or Google Vids makes AI talking clips from one of his photos (section 3a); the kit adds captions, overlays, B-roll cut-ins and the end card around his footage (a `video` scene per cut, or overlays in an editor) |
 
 ## 2. Script (before anything is made)
@@ -31,6 +33,7 @@ The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its 
 - 20 to 40 seconds, one idea. The hook is said **and** shown in the first 1.5 seconds; no logo intro.
 - Write it as spoken British English, short sentences, numbers as words ("fourteen days"), because the voice reads it.
 - Mark scene changes in the script with `[scene: …]` notes; draft-voice ignores anything in square brackets.
+- **Open loops on every beat.** Each line answers the question the last one raised, or opens a new one ("wait, what?"). Close the last loop before the ask, so the ending pays off and never feels like clickbait. Read the script beat by beat and fix any line that does neither.
 - One ask at the end (section 7). Only live features and checked prices (`tensillabs-facts`).
 - Check the script against the platform skills it's going to: `viral-tiktok-content`, `viral-youtube-shorts` and `viral-instagram-reels` (first 3 seconds, on-screen hook for sound-off viewers, a last beat that loops back). Where they differ from this skill, this skill wins.
 - Save it as `projects/<slug>/script.txt`. Emeka approves the script before production.
@@ -61,6 +64,8 @@ Google Vids can't clone a voice: its voice-over has preset voices only, none wit
 2. Turn on captions (any style), then **File > Export to Drive**.
 3. Take **only the audio and the captions** from the export: `ffmpeg -i export.mp4 -vn -ac 1 voice.wav` and `ffmpeg -i export.mp4 -map 0:s:0 captions.srt`. The Vids picture is a blank white page: never use it in the video. The graphics, B-roll and captions are ours, laid over this voice.
 4. Read the captions: if Vids heard "Tensi Labs" or a wrong name, the voice probably said it unclearly, so pick the other voice or respell the word in the script. Ask Emeka to listen once before the final mix, because Claude can't hear audio.
+   - **Spell for the voice, not the eye.** Short words get misread: Vids said "Ma" as "My" and needed "Mah". Respell the word only in the text the voice reads. The burned-in captions, the `.srt` you display and `caption.md` keep the right spelling, so fix the word in the `.srt` after timing from it.
+   - **No subtitle track in the export** (often after changing the voice; `ffprobe export.mp4` shows no subtitle stream): pick a different caption style in Vids, then export again.
 5. Time every scene from these captions and the pauses in the voice (section "Timing").
 
 Do not use voice-cloning or text-to-speech sites whose model licence is non-commercial (for example F5-TTS or E2-TTS demo spaces). Never clone anyone's voice without their written permission.
@@ -83,7 +88,7 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 | Text, lists, numbers, prices, captions, transitions, end card, logo | **Video kit scenes** (code). Always; never ask an AI tool to draw text or the logo |
 | Icons and simple diagrams | **SVG** in an `svg` scene (world icons and simple line art drawn in code) |
 | The product | **Real screenshots or screen recordings** of a demo workspace with made-up names, in `image` (`frame: "phone"` or `"card"`) or `video` scenes. Never real customer data |
-| People, offices, Lagos streets, hands on phones | **AI B-roll**: Google Vids or Gemini first, then other tools. Google Flow only for **muted** B-roll, if nothing else works: strip its audio. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder |
+| People, offices, Lagos streets, hands on phones | **AI B-roll**: Google Vids or Gemini first, then other tools. Google Flow only for **muted** B-roll, if nothing else works: strip its audio. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder. In Vids (Emeka's Chrome), make each clip in its own scene with the AI video panel, then export just those scenes (delete the others, export, undo). **Check every clip is portrait** with `ffprobe` (height greater than width) before you use it: Vids can return a landscape clip even when the vid is Portrait. Make it again, or crop the centre to 9:16 only if nothing important is lost |
 | A hero still (3D, illustration) | ChatGPT image, then Gemini. Picture only; add any words in the kit |
 | Music and sound effects | Only from the Drive sound library (section 6a), or a sound added from Instagram or TikTok's own library when posting. Never generated in code, never a track that isn't licensed for business use |
 
@@ -102,6 +107,7 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 ## 6. Captions and sound
 
 - **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
+- **The orange caption word doesn't count as the frame's one orange highlight.** It moves with the voice and sits in the caption bar, apart from the scene. Only the word being said is orange; every other caption word is white. The scene above keeps its own one orange highlight. The fallback renderer follows the same rule.
 - **Sound effects are quiet accents** from the Drive library: soft whoosh on transitions, tick or pop on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Place them on the times in the Vids captions. Not on every cut; never louder than the voice.
 - **Never make music or effects in code.** Synthesised sound is not good enough. If the library has nothing that fits, leave that sound out and tell Emeka what to add.
 - **Music is quiet.** The library tracks are mastered loud (some at -5 LUFS, louder than a voice), so never use a track at its own level. The kit measures the track and the voice and sets the music 12 dB under the voice in pauses and 20 dB under while someone speaks, ramping smoothly. Don't raise it. In Google Vids, CapCut or any other editor, set the music track to about 10 to 15% volume and lower it further under speech. If the music is noticeable while someone talks, it is too loud.
@@ -137,12 +143,15 @@ Put the ask on the end card (`ask`) and in the caption. Never more than one ask,
 
 - [ ] Hook shown and said in the first 1.5 seconds; on-screen text matches the voice.
 - [ ] Every claim and price true today (`tensillabs-facts`); no payment-pain angle; only live features.
-- [ ] Brand: right fonts, one orange highlight per scene, original logo on the end card, no AI-drawn text, no real customer data.
+- [ ] Brand: right fonts, one orange highlight per scene (the orange word in the captions doesn't count), original logo on the end card, no AI-drawn text, no real customer data.
+- [ ] Every line passes the open-loops check (section 2); every B-roll clip is portrait.
 - [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, right 230px clear).
 - [ ] Captions spell TensilLabs and numbers correctly.
 - [ ] `check-audio` says OK; the voice is clearly louder than music and effects.
 - [ ] Music and effects come from the Drive sound library; nothing generated in code; no Vids white frames in the picture.
-- [ ] One ask; the post caption is written with `ig-caption` and checked with `ig-human`.
+- [ ] One ask; the post caption is written with `ig-caption` and checked with `ig-human` (or by hand if it isn't installed; say so).
 - [ ] Draft voice not used in the final version.
 
-Hand Emeka the MP4, two or three stills, the caption and the planned post time, and wait for approval before scheduling (`tensillabs-social` section 8). Save the project folder (without `out/`) so the video can be remade.
+Hand Emeka the MP4, two or three stills, the caption and the planned post time, and wait for approval before scheduling (`tensillabs-social` section 8).
+
+**Getting the MP4 to Drive.** The Drive connector uploads files up to about 7.5 MB, which is too small for most finished reels. Upload the cover, stills and `caption.md` with the connector, and ask Emeka to drag the full MP4 into the post's Drive folder (give him the file and the folder). Don't shrink the reel to fit. If the month folder ("TensilLabs social posts / January 2027") isn't there yet, create it. Save the project folder (without `out/`) so the video can be remade.
