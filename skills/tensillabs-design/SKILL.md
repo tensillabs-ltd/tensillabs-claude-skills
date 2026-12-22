@@ -16,7 +16,7 @@ Load `tensillabs-brand` first; its DESIGN.md has the full palette, type scale, l
 
 Cheapest and most on-brand first. Move down only when the one above can't do it.
 
-1. **Code.** HTML/CSS rendered to PNG with the brand fonts (the slide kit in the TensilLabs app repo at `marketing/instagram/_src/`), and Remotion for motion (`marketing/overlays/`: transparent 1080×1920 overlays such as end card, call to action sticker, price pill, follow badge, captions and world chips). Text, prices, UI and the logo are always added this way.
+1. **Code.** HTML/CSS rendered to PNG with the brand fonts (the slide kit in the TensilLabs app repo at `marketing/instagram/_src/`), and Remotion for motion: the **video kit** in this repo (`video-kit/`) builds whole branded videos and transparent 1080×1920 overlays (end card, call to action sticker, price pill, follow badge, captions, world chips). For any video, follow `tensillabs-video`. Text, prices, UI and the logo are always added this way.
 2. **Real product.** Screenshots or screen recordings from a demo workspace with made-up names. Never real customer data.
 3. **Canva or Google Slides** with the brand fonts and hex values, when code isn't available (for example in Claude Duet).
 4. **AI images (ChatGPT first, then Gemini)** only for advanced visuals code can't make: an illustration, a 3D scene, a photographic background. Prompt for the picture only. Never ask an AI tool to draw text, the logo, prices or app screens. Add those in step 1.
