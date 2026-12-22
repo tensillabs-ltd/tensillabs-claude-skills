@@ -67,8 +67,8 @@ No real voice yet? `npm run draft-voice -- projects/leave-requests/script.txt` m
 - **Themes:** `night`, `ink`, `paper`, `orange`, for the whole video or one scene.
 - **Transitions:** `slide` (default), `fade`, `zoom`, `wipe`, `cut`.
 - **Scene types:** `headline`, `list`, `stat`, `image` (`frame`: `card`, `phone`, `full`), `video` (B-roll, muted, `dim` 0 to 0.9, `trimStart`), `chips`, `quote`, `svg`, `endcard`.
-- **Sound:** slide, zoom and wipe get a soft whoosh, list items a tick, the end card a riser. Set `"sound": "none"` on a scene to skip it, `"sfx": { "transitions": false }` to turn them all off, or add your own with `"sounds": [{ "src": "pop", "cue": "one tap" }]`. Built-in sounds are made by `npm run sfx`, so there is nothing to license.
-- **Music:** stays at `volume` (max 0.25) in pauses and drops to `duckTo` while someone speaks, with fades at both ends. Use only music you have the right to use (YouTube Audio Library, Instagram or TikTok's own library inside the app, or bought tracks).
+- **Sound:** slide, zoom and wipe get a soft whoosh, list items a tick, the end card a riser. Set `"sound": "none"` on a scene to skip it, `"sfx": { "transitions": false }` to turn them all off, or add your own with `"sounds": [{ "src": "pop", "cue": "one tap" }]`. Built-in sounds are made by `npm run sfx`, so there is nothing to license. **For TensilLabs videos, don't use them:** pass sound files from the Drive sound library instead (see the `tensillabs-video` skill, section 6a).
+- **Music:** stays at `volume` (max 0.25) in pauses and drops to `duckTo` while someone speaks, with fades at both ends. Use only music you have the right to use. For TensilLabs videos that means a track from the Drive sound library (`tensillabs-video` section 6a).
 - **Captions:** `show: false` turns them off. They break at sentences and pauses and highlight the word being said.
 
 ## Where the timings come from (and why it stays in sync)
