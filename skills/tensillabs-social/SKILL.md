@@ -49,6 +49,7 @@ The 13 Instagram skills work for every platform, not only Instagram. Use them by
 | Job | Skill |
 |---|---|
 | Turn a calendar idea into a reel or short: 3 hooks from 26 formulas, scored, then script, on-screen text and a timed beat sheet | `ig-reel` |
+| Make the video itself: voice-over, animated branded scenes, captions, B-roll, sound, export and checks | `tensillabs-video` (the video kit in this repo) |
 | Find what other profiles in the niche are posting and what is working, and why | `ig-viral` (full scan every Monday, quick check before every post; see section 5) |
 | Write and lint the caption, check the first 125 characters | `ig-caption` |
 | Carousel: cover, slide copy, 1080×1350 files | `ig-carousel` |
@@ -193,22 +194,22 @@ If a post fails twice, stop, write down why, and ask Emeka rather than hand in s
 
 Order of tools, cheapest and most on-brand first:
 
-1. **Our own overlays and cards first.** Text, captions, price, call to action, follow badge, world chips and the end card come from `marketing/overlays` (Remotion). Change props, not code. Render webm for desktop editors and browsers, mov (ProRes 4444) for CapCut and phones. On-screen title cards and simple motion graphics are built as HTML or Remotion, never with an AI image tool.
+1. **Follow `tensillabs-video`.** In Claude Code, the video kit builds the whole reel from a `video.json`: scenes timed to the voice-over, branded captions, product screens, B-roll, quiet sound effects and the end card. For footage edited elsewhere, use the kit's transparent overlays (`video-kit/docs/OVERLAYS.md`): webm for desktop editors and browsers, mov (ProRes 4444) for CapCut and phones. Title cards and motion graphics are built in code, never with an AI image tool.
 2. **Footage:**
    - Talking head: follow the SOP. Google Vids (or Flow) with the white-shirt reference photo and the scene prompt, 8-second clips. Re-run any clip where the face, glasses, shirt or room drift or the line is cut.
    - B-roll: Google Vids or Veo, from a prompt with **no text, captions or logos** in the footage.
-   - Product clips: screen recordings or the screenshots in `marketing/assets`, never with real customer names, emails or figures. Use the demo workspace data.
+   - Product clips: screen recordings or the screenshots in the app repo's `marketing/assets`, never with real customer names, emails or figures. Use the demo workspace data.
 3. **GPT, then Gemini, only for advanced visuals:** a striking illustration, a 3D scene, a background plate we cannot build in code. Ask ChatGPT first. If it refuses or the result is off-brand, try Gemini. Never ask either to draw text, the TensilLabs logo, prices or UI. Add those yourself afterwards.
 4. **Assemble:**
-   - Claude Code: ffmpeg or Remotion. Stack overlay (webm/mov with alpha) over footage, add captions from the script, export H.264 MP4, 1080×1920, 30fps, AAC audio.
+   - Claude Code: the video kit (`npm run video -- projects/<slug>`). It exports H.264 MP4, 1080×1920, 30fps, AAC audio at -14 LUFS, plus review stills.
    - Duet: Google Vids or CapCut web. Import our rendered overlays from Drive. If no overlays exist for this post yet, write down exactly which overlay and props are needed and leave it for a Claude Code session.
 5. **Reel rules:**
    - Hook in the first 2 seconds, in words and on screen.
    - Keep text inside the safe zone: nothing above 230px from the top, nothing below 1440px, and keep the right 230px clear (the app's buttons sit there).
-   - Burn in captions; most people watch with the sound off.
+   - Burn in captions; most people watch with the sound off. The kit's captions are on-brand and highlight each word as it is said.
    - Length: 15 to 45 seconds unless the script says otherwise. YouTube Shorts must be 3 minutes or less; keep ours under 60 seconds.
-   - Music only from each platform's own licensed library, added in the app at upload. Never a copyrighted track in the file.
-   - End on a line people will quote, then a soft call to action ("link in bio", "comment LEAVE").
+   - Music only from each platform's own licensed library, added in the app at upload, or a track licensed for commercial use (for example YouTube Audio Library) mixed in by the kit. Never a copyrighted track in the file. Sound effects stay quiet (see `tensillabs-video` section 6).
+   - End on a line people will quote, then **one** ask, chosen by the type of post (`tensillabs-video` section 7): "Save this" or "Send this to…" for tips, "link in bio" for product and offer posts. "Comment a keyword" only once automatic replies are set up; until then the DM rule (drafts only) means nobody would get what they asked for.
    - Make a cover frame (1080×1920 with the title inside the centre 1080×1350, so it looks right on the grid).
 
 ### 7.3 Carousels (1080×1350, 4:5)
