@@ -39,6 +39,8 @@ In order of preference:
 2. **Google Vids voice-over** (Emeka's Chrome, signed-in Google account): paste the script, pick a natural voice, export, and save the audio as `voice.mp3`.
 3. **Draft voice** (`npm run draft-voice -- projects/<slug>/script.txt`) only to time scenes and show a draft. **Never publish it.**
 
+**Never use Google Flow (Veo) for a clip that speaks.** Its voice is poor. Every voice in a TensilLabs video comes from Emeka's own recording or Google Vids.
+
 Do not use voice-cloning or text-to-speech sites whose model licence is non-commercial (for example F5-TTS or E2-TTS demo spaces). Never clone anyone's voice without their written permission.
 
 ### Timing: why picture and voice never drift
@@ -48,6 +50,7 @@ Every scene, caption and sound effect is placed on the moment a word is **actual
 - Time from the **final** voice-over. If it is re-recorded, trimmed or sped up, delete `words.json` and build again.
 - Never stretch or trim the voice inside the kit after timing.
 - If a caption file and Whisper disagree, trust Whisper for timing and the checked script for spelling.
+- When the video is put together in Google Vids, let Vids generate the captions from the final voice-over, export them as `.srt`, and use them (`"subtitles": "captions.srt"`) as the timing guide for scene changes, transitions and sound effects. Never time captions, effects or cuts from the script text or by script, or the voice and picture drift.
 
 ## 4. Visuals: which tool for which part
 
@@ -58,7 +61,7 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 | Text, lists, numbers, prices, captions, transitions, end card, logo | **Video kit scenes** (code). Always; never ask an AI tool to draw text or the logo |
 | Icons and simple diagrams | **SVG** in an `svg` scene (world icons and simple line art drawn in code) |
 | The product | **Real screenshots or screen recordings** of a demo workspace with made-up names, in `image` (`frame: "phone"` or `"card"`) or `video` scenes. Never real customer data |
-| People, offices, Lagos streets, hands on phones | **AI B-roll**: Veo in Google Vids or Gemini first, then other tools. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder |
+| People, offices, Lagos streets, hands on phones | **AI B-roll**: Google Vids or Gemini first, then other tools. Google Flow only for **muted** B-roll, if nothing else works: strip its audio. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder |
 | A hero still (3D, illustration) | ChatGPT image, then Gemini. Picture only; add any words in the kit |
 | Music | Best: leave it out of the file and add a sound from Instagram or TikTok's own library when posting. Otherwise only tracks licensed for commercial use (YouTube Audio Library, bought tracks) in `video.json` |
 
