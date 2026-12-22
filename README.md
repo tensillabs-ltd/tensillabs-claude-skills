@@ -22,6 +22,8 @@ Every skill loads `tensillabs-brand` and `tensillabs-facts` first.
 
 [`assets/`](assets/) holds the logos, the mark, world icons and badges, and the X, LinkedIn and Open Graph banners. These are TensilLabs trademarks: see the licence note below.
 
+Emeka's photos, the music and the sound effects are in the TensilLabs Google Drive folder **Brand Assets** (`Me (founder)`, `Music`, `SFX`), not in this repo. Every skill checks `assets/` and that folder before generating anything new (see "Use what we already have" in `tensillabs-brand`).
+
 ## The video kit
 
 [`video-kit/`](video-kit/) makes branded TensilLabs videos from one JSON file with [Remotion](https://www.remotion.dev): scenes that land on the words of the voice-over, word-by-word captions in the brand style, transitions, B-roll, product screens, music that drops under the voice, quiet built-in sound effects, and a finished MP4 at the right loudness. It also renders the transparent reel overlays. See its [README](video-kit/README.md).
