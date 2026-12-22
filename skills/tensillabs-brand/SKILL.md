@@ -25,6 +25,20 @@ description: >-
 9. **No payment-pain angle.** Never use declined dollar cards, bank calls or exchange rates as a pain point. "Priced in Naira" is fine as a plain fact.
 10. **Respect people.** Fair to owners and staff. Never invent customers, quotes, results or logos. No real customer data in screenshots.
 
+## Use what we already have
+
+Before you generate, draw, record or download anything, look for it in what TensilLabs already has, and use that. Make something new only when none of these has it, and say in the hand-over what you used and what you made.
+
+| What | Where |
+|---|---|
+| Logos, the mark, 3D world and feature icons, flat world badges, X, LinkedIn and Open Graph banners | This repo's `assets/` folder (see `assets/README.md`) |
+| Emeka's photos (real photos and AI portraits) for talking-head clips | Google Drive, TensilLabs account, folder **Brand Assets** › `Me (founder)`. Vary the photo from one video to the next; don't keep reusing the white-shirt one |
+| Music and sound effects | Drive **Brand Assets** › `Music` and `SFX`, listed in `video-kit/sound-library.json` (see `tensillabs-video` section 6a). Never make sound in code |
+| The same logos, icons, banners and DESIGN.md | Drive **Brand Assets** (top level, `world icons`, `other icons`) |
+| Product screenshots | The private TensilLabs app repo, `marketing/assets/` |
+
+Find the Drive folder with the Google Drive connector (search for the folder titled `Brand Assets`, then list what's inside it) or in Emeka's Chrome. Emeka keeps adding files there, so list the folder each time rather than going by an old list. If what you need isn't there, ask Emeka to add it before you generate a stand-in.
+
 ## Key messages, in order
 
 1. One workspace for the whole team: projects, people, time, calendar, intranet and chat, connected.
