@@ -22,6 +22,10 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 4. **AI images (ChatGPT first, then Gemini)** only for advanced visuals code can't make: an illustration, a 3D scene, a photographic background. Prompt for the picture only. Never ask an AI tool to draw text, the logo, prices or app screens. Add those in step 1.
 5. **AI video (Google Vids)** for B-roll and talking-head clips, with no text, captions or logos in the footage. Google Flow only for muted B-roll, never for a clip that speaks (its voice is poor).
 
+## Brand files
+
+Logos, the mark, world icons, world badges and the X and LinkedIn banners are in this repo's `assets/` folder (see `assets/README.md`). Use those files as they are; never redraw or retype the logo. Emeka's photos, music and sound effects are only in the Drive Brand Assets folder.
+
 ## Sizes
 
 | Use | Size | Notes |
