@@ -7,7 +7,6 @@
   "scripts": {
     "studio": "remotion studio",
     "typecheck": "tsc --noEmit",
-    "sfx": "node scripts/make-sfx.mjs",
     "timings": "node scripts/timings.mjs",
     "video": "node scripts/video.mjs",
     "check-audio": "node scripts/check-audio.mjs",

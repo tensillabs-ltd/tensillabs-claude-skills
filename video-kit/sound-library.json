@@ -1,0 +1,243 @@
+{
+  "source": "Pixabay (pixabay.com/sound-effects and pixabay.com/music)",
+  "licence": "Pixabay Content License: free for commercial use in our videos, no attribution needed; do not re-share the files on their own",
+  "levels": {
+    "sfx": "silence trimmed from both ends, peaks at -3 dBFS",
+    "music": "levelled to -20 LUFS, true peak under -2 dBTP; long tracks cut to 3 minutes with a fade"
+  },
+  "sfx": [
+    {
+      "file": "SFX/Ding-notification/ding-edit-short-pixabay-414336.wav",
+      "kind": "Ding-notification",
+      "seconds": 0.64,
+      "hitMs": 8,
+      "pixabayId": "414336"
+    },
+    {
+      "file": "SFX/Ding-notification/ding-notification-bell-pixabay-376885.wav",
+      "kind": "Ding-notification",
+      "seconds": 2.03,
+      "hitMs": 80,
+      "pixabayId": "376885"
+    },
+    {
+      "file": "SFX/Ding-notification/ding-notification-chime-pixabay-372475.wav",
+      "kind": "Ding-notification",
+      "seconds": 1.05,
+      "hitMs": 16,
+      "pixabayId": "372475"
+    },
+    {
+      "file": "SFX/Ding-notification/ding-small-bell-pixabay-233008.wav",
+      "kind": "Ding-notification",
+      "seconds": 1.03,
+      "hitMs": 8,
+      "pixabayId": "233008"
+    },
+    {
+      "file": "SFX/Impact/impact-hit-pixabay-450607.wav",
+      "kind": "Impact",
+      "seconds": 0.42,
+      "hitMs": 97,
+      "pixabayId": "450607"
+    },
+    {
+      "file": "SFX/Impact/impact-punch-pixabay-416719.wav",
+      "kind": "Impact",
+      "seconds": 0.7,
+      "hitMs": 39,
+      "pixabayId": "416719"
+    },
+    {
+      "file": "SFX/Pop-click/click-shutter-pixabay-494029.wav",
+      "kind": "Pop-click",
+      "seconds": 0.48,
+      "hitMs": 36,
+      "pixabayId": "494029"
+    },
+    {
+      "file": "SFX/Pop-click/click-shutter-short-pixabay-494024.wav",
+      "kind": "Pop-click",
+      "seconds": 0.16,
+      "hitMs": 56,
+      "pixabayId": "494024"
+    },
+    {
+      "file": "SFX/Pop-click/pop-soft-pixabay-433612.wav",
+      "kind": "Pop-click",
+      "seconds": 0.11,
+      "hitMs": 7,
+      "pixabayId": "433612"
+    },
+    {
+      "file": "SFX/Pop-click/pop-ui-game-pixabay-433611.wav",
+      "kind": "Pop-click",
+      "seconds": 0.14,
+      "hitMs": 5,
+      "pixabayId": "433611"
+    },
+    {
+      "file": "SFX/Riser/riser-power-up-pixabay-230548.wav",
+      "kind": "Riser",
+      "seconds": 1.16,
+      "hitMs": 106,
+      "pixabayId": "230548"
+    },
+    {
+      "file": "SFX/Swipe/swipe-double-swish-quick-pixabay-230502.wav",
+      "kind": "Swipe",
+      "seconds": 1.5,
+      "hitMs": 72,
+      "pixabayId": "230502"
+    },
+    {
+      "file": "SFX/Swipe/swipe-glitch-transition-pixabay-311811.wav",
+      "kind": "Swipe",
+      "seconds": 1.26,
+      "hitMs": 707,
+      "pixabayId": "311811"
+    },
+    {
+      "file": "SFX/Swipe/swipe-metal-sword-pixabay-566458.wav",
+      "kind": "Swipe",
+      "seconds": 2.02,
+      "hitMs": 274,
+      "pixabayId": "566458"
+    },
+    {
+      "file": "SFX/Whoosh/whoosh-dreamy-cinematic-pixabay-529465.wav",
+      "kind": "Whoosh",
+      "seconds": 1.67,
+      "hitMs": 961,
+      "pixabayId": "529465"
+    },
+    {
+      "file": "SFX/Whoosh/whoosh-soft-short-pixabay-230554.wav",
+      "kind": "Whoosh",
+      "seconds": 0.96,
+      "hitMs": 337,
+      "pixabayId": "230554"
+    },
+    {
+      "file": "SFX/Whoosh/whoosh-swoosh-medium-pixabay-359829.wav",
+      "kind": "Whoosh",
+      "seconds": 1.17,
+      "hitMs": 397,
+      "pixabayId": "359829"
+    },
+    {
+      "file": "SFX/Whoosh/whoosh-zoom-in-long-pixabay-607293.wav",
+      "kind": "Whoosh",
+      "seconds": 3.81,
+      "hitMs": 1228,
+      "pixabayId": "607293"
+    }
+  ],
+  "music": [
+    {
+      "file": "Music/Ads/ads-car-logo-sting-pixabay-654646.mp3",
+      "use": "Ads",
+      "seconds": 16.3,
+      "pixabayId": "654646",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Ads/ads-fun-logo-pixabay-653997.mp3",
+      "use": "Ads",
+      "seconds": 25.4,
+      "pixabayId": "653997",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Ads/ads-light-cosmetic-pixabay-628843.mp3",
+      "use": "Ads",
+      "seconds": 180.0,
+      "pixabayId": "628843",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Calm/calm-ambient-space-pixabay-79697.mp3",
+      "use": "Calm",
+      "seconds": 29.4,
+      "pixabayId": "79697",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Calm/calm-soft-pixabay-499242.mp3",
+      "use": "Calm",
+      "seconds": 37.4,
+      "pixabayId": "499242",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Explainer/explainer-inspiring-corporate-strings-loop-pixabay-590933.mp3",
+      "use": "Explainer",
+      "seconds": 32.0,
+      "pixabayId": "590933",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-energetic-pixabay-614954.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 39.5,
+      "pixabayId": "614954",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-pop-dance-pixabay-412230.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 138.0,
+      "pixabayId": "412230",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-sport-logo-pixabay-654632.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 24.6,
+      "pixabayId": "654632",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-sports-logo-pixabay-654637.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 24.2,
+      "pixabayId": "654637",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-trap-beat-pixabay-653791.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 23.7,
+      "pixabayId": "653791",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-upbeat-logo-pixabay-638401.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 25.0,
+      "pixabayId": "638401",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Promo-upbeat/promo-workout-logo-pixabay-654630.mp3",
+      "use": "Promo-upbeat",
+      "seconds": 24.6,
+      "pixabayId": "654630",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Teaching/teaching-podcast-background-pixabay-640381.mp3",
+      "use": "Teaching",
+      "seconds": 148.6,
+      "pixabayId": "640381",
+      "moodFromTitle": true
+    },
+    {
+      "file": "Music/Teaching/teaching-podcast-intro-pixabay-617276.mp3",
+      "use": "Teaching",
+      "seconds": 27.0,
+      "pixabayId": "617276",
+      "moodFromTitle": true
+    }
+  ]
+}

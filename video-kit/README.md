@@ -11,8 +11,9 @@ Remotion licence: free for individuals and companies of up to 3 people; larger c
 ```bash
 cd video-kit
 npm install
-npm run sfx
 ```
+
+Then get the sound library: download the `Music` and `SFX` folders from the TensilLabs Brand Assets Drive folder into `~/tensillabs-sound-library/` (keep the folder names). The kit also looks in `~/Downloads/tensillabs-sound-library/`, in the `TENSILLABS_SOUND_LIBRARY` folder, or in `"library"` in `video.json`. `sound-library.json` lists every file. With no library, videos still build, just without the automatic sounds.
 
 Needs Node 20+ and ffmpeg. The first video downloads a headless Chrome (about 100 MB), and the first timing run builds Whisper (a few minutes, cached in `~/.cache/tensillabs-whisper`).
 
@@ -44,7 +45,7 @@ No real voice yet? `npm run draft-voice -- projects/leave-requests/script.txt` m
   "theme": "night",
   "voiceover": "voice.wav",
   "captions": { "show": true, "position": "bottom" },
-  "music": { "src": "music.mp3", "volume": 0.1, "duckTo": 0.05 },
+  "music": { "src": "explainer-inspiring-corporate-strings-loop-pixabay-590933.mp3" },
   "sfx": { "volume": 0.16 },
   "followBug": true,
   "scenes": [
@@ -67,8 +68,8 @@ No real voice yet? `npm run draft-voice -- projects/leave-requests/script.txt` m
 - **Themes:** `night`, `ink`, `paper`, `orange`, for the whole video or one scene.
 - **Transitions:** `slide` (default), `fade`, `zoom`, `wipe`, `cut`.
 - **Scene types:** `headline`, `list`, `stat`, `image` (`frame`: `card`, `phone`, `full`), `video` (B-roll, muted, `dim` 0 to 0.9, `trimStart`), `chips`, `quote`, `svg`, `endcard`.
-- **Sound:** slide, zoom and wipe get a soft whoosh, list items a tick, the end card a riser. Set `"sound": "none"` on a scene to skip it, `"sfx": { "transitions": false }` to turn them all off, or add your own with `"sounds": [{ "src": "pop", "cue": "one tap" }]`. Built-in sounds are made by `npm run sfx`, so there is nothing to license. **For TensilLabs videos, don't use them:** pass sound files from the Drive sound library instead (see the `tensillabs-video` skill, section 6a).
-- **Music:** stays at `volume` (max 0.25) in pauses and drops to `duckTo` while someone speaks, with fades at both ends. Use only music you have the right to use. For TensilLabs videos that means a track from the Drive sound library (`tensillabs-video` section 6a).
+- **Sound:** from the sound library only, never made in code. Slide, zoom and wipe get a soft whoosh, list items a soft pop, the end card a riser. Each effect is lined up so its loudest moment lands on the cut (`hitMs` in `sound-library.json`), and a riser ends on the cut. Swap the defaults with `"sfx": { "whoosh": "whoosh-swoosh-medium-pixabay-359829.wav", "tick": "…", "pop": "…", "riser": "…", "volume": 0.16 }`. Set `"sound": "none"` on a scene to skip it, `"sfx": { "transitions": false }` to turn them all off, or add one at a moment with `"sounds": [{ "src": "ding-edit-short-pixabay-414336.wav", "cue": "one tap" }]`. A sound can be a library file name, a role (`whoosh`, `tick`, `pop`, `riser`) or a file in the project folder.
+- **Music:** a library file name or a file in the project folder. The kit measures the track and the voice and sets the music **12 dB under the voice in pauses and 20 dB under while someone speaks**, ramping smoothly, with fades at both ends. So a loud, heavily mastered track never drowns the voice, whatever its own level. Change the gaps with `"underVoiceDb"` and `"inPausesDb"` (bigger is quieter). With no voice-over, music plays at -20 LUFS. Library tracks are already levelled to -20 LUFS; use only music from the library (`tensillabs-video` section 6a).
 - **Captions:** `show: false` turns them off. They break at sentences and pauses and highlight the word being said.
 
 ## Where the timings come from (and why it stays in sync)
