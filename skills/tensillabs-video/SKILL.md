@@ -15,13 +15,16 @@ Load `tensillabs-brand` and `tensillabs-facts` first. For the script, use `ig-re
 
 The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` and `npm run sfx` in `video-kit/`.
 
+**Check the kit is complete.** As of December 2026 the kit's `src/` and `scripts/` folders are not in this repo, only its README, settings, fonts and assets. If `video-kit/scripts` is missing, the kit can't run: ask Emeka to push those folders, and meanwhile use the fallback renderer in section 5.
+
 ## 1. Pick the route
 
 | Situation | Route |
 |---|---|
 | Claude Code with a terminal (normal) | **Kit route**: everything below |
 | Claude Duet, or no terminal | **Browser route**: Google Vids for scenes, voice and captions, using the brand fonts and colours, plus the ready-made overlays from `video-kit/out` if Emeka has rendered them. Same script, same checks |
-| Talking-head founder video | Emeka records; the kit adds captions, overlays, B-roll cut-ins and the end card around his footage (a `video` scene per cut, or overlays in an editor) |
+| Cloud session where the kit can't run (no browser download for Remotion, blocked hosts) | **Fallback renderer** (section 5): an SVG per frame drawn with Python, composited over the clips with ffmpeg. Same scenes, same checks |
+| Talking-head founder video | Emeka records, or Google Vids makes AI talking clips from one of his photos (section 3a); the kit adds captions, overlays, B-roll cut-ins and the end card around his footage (a `video` scene per cut, or overlays in an editor) |
 
 ## 2. Script (before anything is made)
 
@@ -40,6 +43,16 @@ In order of preference:
 3. **Draft voice** (`npm run draft-voice -- projects/<slug>/script.txt`) only to time scenes and show a draft. **Never publish it.**
 
 **Never use Google Flow (Veo) for a clip that speaks.** Its voice is poor. Every voice in a TensilLabs video comes from Emeka's own recording or Google Vids.
+
+Google Vids can't clone a voice: its voice-over has preset voices only, none with a Nigerian accent. For Emeka's own voice, he records it, or the AI talking clips in section 3a speak the lines.
+
+### 3a. AI talking clips in Google Vids
+
+1. In Vids, open **AI video** (the "AI video clip" panel), choose **Create**, and add **one** photo of Emeka from the Brand Assets Drive folder as `@Image1`. Use the same photo for every clip of one video so his clothes match, and a different photo from one video to the next. Don't keep reusing the white-shirt photo.
+2. Write one prompt per scene: vertical 9:16, camera still, medium close-up, the exact line in quotes, a warm Nigerian English accent, only his voice, no music, and no on-screen text, captions or logos. Clips are 10 seconds, and the panel shows how many seconds of generation are left.
+3. Insert each clip into its own scene, in order. Make muted B-roll in the same panel with no photo attached.
+4. **File > Export to Drive.** The exported MP4 carries Vids' captions as a subtitle track: `ffmpeg -i export.mp4 -map 0:s:0 captions.srt`. Check that every scene has lines. Vids only captions clips it has transcribed, so time any gaps from the pauses in the audio (`ffmpeg -af silencedetect=noise=-35dB:d=0.3`).
+5. The Drive connector downloads files up to 10 MB, so export a long video in parts of about 30 seconds (delete the other scenes, export, then undo).
 
 Do not use voice-cloning or text-to-speech sites whose model licence is non-commercial (for example F5-TTS or E2-TTS demo spaces). Never clone anyone's voice without their written permission.
 
@@ -75,10 +88,13 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 4. Open `projects/<slug>/words.json` and check names and numbers. Fix with `npm run timings -- … --fix "wrong=Right"`, then build again.
 5. Look at every still in `out/frames/` (use the Read tool on the PNGs), then the full render: `npm run video -- projects/<slug>`.
 
+**Fallback renderer.** Where the kit can't run, render the same scenes with Python: an SVG per frame (CairoSVG, with the brand fonts from `public/fonts` converted to TTF), composited over the talking clips and B-roll and piped to ffmpeg at 1080x1920, 30 fps. Mix the voice, ducked music (`sidechaincompress`) and effects with ffmpeg, then normalise to -14 LUFS with peaks under -1.5 dBTP.
+
 ## 6. Captions and sound
 
 - **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
 - **Sound effects are quiet accents:** soft whoosh on transitions, tick on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Not on every cut; never louder than the voice.
+- If the session can't reach a free sound library, make the music bed and effects in code (synthesised, so nothing to license), keep them quiet, and say so when handing over.
 - **Music** sits under the voice and drops further while someone speaks (the kit does this).
 - The kit sets the final loudness to -14 LUFS with peaks under -1.5 dBFS. If `check-audio` complains, fix the levels, don't post.
 
