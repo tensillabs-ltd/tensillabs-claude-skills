@@ -52,6 +52,9 @@ The 13 Instagram skills work for every platform, not only Instagram. Use them by
 |---|---|
 | Turn a calendar idea into a reel or short: 3 hooks from 26 formulas, scored, then script, on-screen text and a timed beat sheet | `ig-reel` |
 | Make the video itself: voice-over, animated branded scenes, captions, B-roll, sound, export and checks | `tensillabs-video` (the video kit in this repo) |
+| Shape the script for each feed: TikTok pacing, completion and sounds; YouTube Shorts swipe-away, loops and safe zone | `viral-tiktok-content`, `viral-youtube-shorts` (after `ig-reel`, before the video is made) |
+| Before a Reel goes up: is it worth testing as a Trial Reel first? | `viral-instagram-reels` (its Trial Reels decision, `assets/trial-reels-decision.md`) |
+| A post that did worse than usual: the most likely reason, from that platform's own numbers | `viral-instagram-reels`, `viral-tiktok-content` or `viral-youtube-shorts` in diagnose mode, then into `ig-audit` |
 | Find what other profiles in the niche are posting and what is working, and why | `ig-viral` (full scan every Monday, quick check before every post; see section 5) |
 | Write and lint the caption, check the first 125 characters | `ig-caption` |
 | Carousel: cover, slide copy, 1080×1350 files | `ig-carousel` |
@@ -66,6 +69,8 @@ The 13 Instagram skills work for every platform, not only Instagram. Use them by
 | What worked and what to stop | `ig-audit` (every Monday, from real numbers only) |
 
 Other skills to pull in when they fit: `social-content` (LinkedIn and X wording), `copywriting` and `copy-editing` (headlines, tighter copy), `ad-creative` (paid ads only, and only if Emeka asks), `content-humanizer` (long posts), `x-twitter-growth` (X), `ig-plan` with `social-media-manager` for monthly planning, `ui-ux-pro-max` before designing any new visual template.
+
+The three `viral-*` skills are copied into this repo from Vyral's content-skills (MIT). Each starts with a TensilLabs note: where they differ from these skills, **these skills win** (sound, the one ask, length, approvals and true numbers).
 
 If a skill above is not installed where you are running, follow its purpose by hand and say in your report that it was missing.
 
@@ -269,6 +274,7 @@ From the `tensillabs-brand` skill (DESIGN.md section 10):
 - **Nothing goes live without Emeka's yes.** His yes is either a chat message naming the post, or him moving the task to **Approved** himself. A yes for one post is not a yes for another.
 - If Emeka asks for changes, make them, then put it back in **In review**.
 - If Emeka has said in chat that a whole week is approved, that covers only the posts he named, as they were when he said it. Anything you change afterwards goes back for review.
+- **Reels:** before asking, run the Trial Reels decision in `viral-instagram-reels`. If it says test first and the Trial Reels option shows for the account, ask Emeka for "trial first" or "straight to everyone". His yes covers the one he picks; a trial is still a public post.
 
 ### 8.2 Before you schedule (no-duplicate check)
 
@@ -325,7 +331,8 @@ If a platform has no TensilLabs account, or you cannot reach it, skip it, tell E
 
 ## 11. Learning loop
 
-- **48 hours after each post:** record views, likes, comments, shares, saves, follows and average watch time from each platform's own analytics, in the task and in the Content Performance & Learning Log. Leave a field blank or write "not shown" rather than guess. Copy the best comment word for word, and write one lesson.
+- **48 hours after each post:** record views, likes, comments, shares, saves, follows and average watch time from each platform's own analytics, in the task and in the Content Performance & Learning Log. Where the platform shows them, also record Instagram's skip rate and shares, TikTok's completion rate and YouTube's "viewed vs swiped away". Leave a field blank or write "not shown" rather than guess. Copy the best comment word for word, and write one lesson.
+- **A post below the median:** run that platform's diagnose mode (`viral-instagram-reels`, `viral-tiktok-content` or `viral-youtube-shorts`) on the numbers you recorded, and make its most likely cause the lesson. `ig-audit` uses these on Monday.
 - **Every Monday (30 minutes):**
   - `ig-audit` on last week, from the log only.
   - Keep what beat the median; change the hook style of what did not.
