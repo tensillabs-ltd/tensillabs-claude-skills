@@ -18,6 +18,10 @@ TensilLabs ERP is an all-in-one ERP for African businesses: projects, HR, intran
 
 Every skill loads `tensillabs-brand` and `tensillabs-facts` first.
 
+## Brand assets
+
+[`assets/`](assets/) holds the logos, the mark, world icons and badges, and the X, LinkedIn and Open Graph banners. These are TensilLabs trademarks: see the licence note below.
+
 ## The video kit
 
 [`video-kit/`](video-kit/) makes branded TensilLabs videos from one JSON file with [Remotion](https://www.remotion.dev): scenes that land on the words of the voice-over, word-by-word captions in the brand style, transitions, B-roll, product screens, music that drops under the voice, quiet built-in sound effects, and a finished MP4 at the right loudness. It also renders the transparent reel overlays. See its [README](video-kit/README.md).
