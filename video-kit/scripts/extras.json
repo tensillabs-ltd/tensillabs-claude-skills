@@ -1,0 +1,8 @@
+[
+  { "composition": "OutroCTA", "name": "paper", "props": { "theme": "paper" } },
+  { "composition": "CtaSticker", "name": "follow", "props": { "text": "Follow @tensillabserp", "surface": "orange" } },
+  { "composition": "PricePill", "name": "free-trial", "props": { "text": "*14-day free trial*, no card", "surface": "dark" } },
+  { "composition": "FollowBug", "name": "light", "props": { "surface": "light", "opacity": 0.85 } },
+  { "composition": "CaptionBar", "name": "sample", "props": {} },
+  { "composition": "ModuleChips", "name": "default", "props": {} }
+]

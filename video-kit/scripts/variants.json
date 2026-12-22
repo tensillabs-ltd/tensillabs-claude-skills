@@ -1,0 +1,6 @@
+[
+  { "composition": "OutroCTA", "name": "default", "props": {} },
+  { "composition": "CtaSticker", "name": "link-in-bio", "props": { "text": "Link in bio" } },
+  { "composition": "FollowBug", "name": "default", "props": {} },
+  { "composition": "PricePill", "name": "from-4500", "props": { "text": "From *₦4,500* / user / mo" } }
+]
