@@ -1,0 +1,192 @@
+---
+name: tensillabs-video
+description: >-
+  Make finished TensilLabs videos (Reels, TikToks, Shorts, LinkedIn and X
+  video) end to end: script, voice-over, word timings, branded animated scenes
+  in code, captions, B-roll, product screens, transitions, music and quiet
+  sound effects, export and checks. Also decides which tool and which browser
+  to use for each part. Use for any TensilLabs video, reel, short, animation,
+  motion graphic or explainer.
+---
+
+# TensilLabs video
+
+Load `tensillabs-brand` and `tensillabs-facts` first. For the script, use `ig-reel` if it is installed. Videos only come from the content calendar (see `tensillabs-social`), never as a batch of extra posts.
+
+The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its README for the full `video.json` format. Find it at the local clone of `github.com/tensillabs-ltd/tensillabs-claude-skills` if there is one (on Emeka's computer: `~/web/projects/tensillabs-claude-skills`). Otherwise clone it, then run `npm install` in `video-kit/`. Music and sound effects come only from the Drive sound library (section 6a); the kit has no code-made sounds.
+
+If the `tensillabs` plugin isn't installed where you're running, read the skills straight from the GitHub repo; that's expected in cloud sessions.
+
+**Check the kit is complete.** If `video-kit/scripts` or `video-kit/src` is missing in your copy, pull the repo again; if they are still missing, use the fallback renderer in section 5 and tell Emeka.
+
+## 1. Pick the route
+
+| Situation | Route |
+|---|---|
+| Claude Code with a terminal (normal) | **Kit route**: everything below |
+| Claude Duet, or no terminal | **Browser route**: ElevenLabs for the voice (section 3b, website route), Google Vids for scenes and captions, using the brand fonts and colours, plus the ready-made overlays from `video-kit/out` if Emeka has rendered them. Same script, same checks |
+| Cloud session (Claude Duet threads and other hosted sessions) | **Fallback renderer** (section 5): an SVG per frame drawn with Python, composited over the clips with ffmpeg. Same scenes, same checks. Go straight to it: Remotion can't download its browser there, so don't spend time trying the kit |
+| Talking-head founder video | Emeka records, or Google Vids makes AI talking clips from one of his photos (section 3a); the kit adds captions, overlays, B-roll cut-ins and the end card around his footage (a `video` scene per cut, or overlays in an editor) |
+
+## 2. Script (before anything is made)
+
+- 20 to 40 seconds, one idea. The hook is said **and** shown in the first 1.5 seconds; no logo intro.
+- Write it as spoken British English, short sentences, numbers as words ("fourteen days"), because the voice reads it.
+- Mark scene changes in the script with `[scene: …]` notes and the voice with `[voice: male]` or `[voice: female]` (section 3); the voice tools ignore anything in square brackets.
+- **Open loops on every beat.** Each line answers the question the last one raised, or opens a new one ("wait, what?"). Close the last loop before the ask, so the ending pays off and never feels like clickbait. Read the script beat by beat and fix any line that does neither.
+- One ask at the end (section 7). Only live features and checked prices (`tensillabs-facts`).
+- Check the script against the platform skills it's going to: `viral-tiktok-content`, `viral-youtube-shorts` and `viral-instagram-reels` (first 3 seconds, on-screen hook for sound-off viewers, a last beat that loops back). Where they differ from this skill, this skill wins.
+- Save it as `projects/<slug>/script.txt`. Emeka approves the script before production.
+
+## 3. Voice-over
+
+In order of preference:
+
+1. **Emeka's own voice**, recorded on his phone in a quiet room. Best for trust; always for founder content.
+2. **ElevenLabs, with the two brand voices** (3b). The default for every voice-over that isn't Emeka's own.
+3. **Google Vids voice-over**, a preset voice (3c). Last fallback only, when ElevenLabs can't be reached at all.
+4. **Draft voice** (`npm run draft-voice -- projects/<slug>/script.txt`) only to time scenes and show a draft. **Never publish it.**
+
+**Never use Google Flow (Veo) for a clip that speaks.** Its voice is poor. Every voice in a TensilLabs video comes from Emeka's own recording, the two ElevenLabs brand voices, or (last fallback) Google Vids.
+
+**The two brand voices.** Use only these two, every time, so the brand always sounds the same. Never pick another ElevenLabs voice, clone a voice or design a new one without Emeka's say-so.
+
+| Voice | ElevenLabs name | Voice ID | When |
+|---|---|---|---|
+| **Male (default)** | Bill (Nigerian English) | `TyAD2ntJFdDReoa55SLn` | Every script unless a line below applies. Emeka uses the male voice most |
+| **Female** | Lauren, Immersive Gripping Narrator (American English) | `wcxHjmDxxWpJJnP7rNHh` | The speaker in the script is a woman (an HR manager, a customer, a staff member telling her side), or a two-person sketch needs a second voice |
+
+Write the choice at the top of `script.txt` as a `[voice: male]` or `[voice: female]` note (the voice tools ignore square brackets). For a sketch with two speakers, make one file per voice and join them in the edit. Don't alternate voices just for variety.
+
+### 3b. Voice-over with ElevenLabs
+
+**Plan first.** The TensilLabs ElevenLabs account (signed in with Google as the TensilLabs company account) is on the **Free plan**, which has **no commercial licence**: a Free-plan voice-over may be used for tests and drafts, never in a published or scheduled post. Before the first ElevenLabs voice goes out, Emeka needs Starter or above (Starter includes the commercial licence for speech). Never buy or upgrade the plan yourself; ask him. On Free, the API also may refuse library voices like these two; Starter fixes that too.
+
+**API route (cloud and terminal, preferred):**
+
+```bash
+cd video-kit
+node scripts/elevenlabs-voice.mjs projects/<slug>/script.txt                 # male (Bill), the default
+node scripts/elevenlabs-voice.mjs projects/<slug>/script.txt --voice female  # Lauren
+```
+
+It reads the key **only** from the `ELEVENLABS_API_KEY` environment variable. Never write the key into the repo, a file, memory, a brief or a message, and never create or copy a key yourself: Emeka makes it (ElevenLabs > Developers > API keys) and sets it in the environment. If the key isn't set, say so and use the website route.
+
+It writes, next to the script: `voice.mp3` and `voice.wav` (the voice), `words.json` (the exact time of every word, straight from ElevenLabs, which the kit uses as is, with no Whisper) and `captions.srt` (lines of up to six words). **`captions.srt` is the timing guide** for scene changes, transitions and sound effects, as the Vids captions were before.
+
+Settings: model `eleven_multilingual_v2`, stability 0.5, similarity 0.75. Keep them the same for every video so the voice stays consistent; change them only if Emeka asks.
+
+**Website route (fallback):** elevenlabs.io > Text to Speech. Pick the voice by its ID (search the voice picker for the ID; both are in My Voices), paste the script without the `[ ]` notes, generate, and download the MP3 from History. Claude's own cloud browser can generate but its downloads don't reach the workspace, so in the cloud do this in Emeka's Chrome, or ask him to download the clip. Then make the timing file: ElevenLabs > Speech to Text on the same MP3, export **SRT**, save it as `captions.srt` and put `"subtitles": "captions.srt"` in `video.json` (or let the kit's Whisper time it).
+
+**Checks (both routes):**
+
+- Read `captions.srt` or `words.json`: every word of the script must be there, in order. A missing or doubled word means the voice skipped or repeated it: generate that take again.
+- **Spell for the voice, not the eye.** If the voice says a name wrongly ("Tensi Labs"), respell it only in the text the voice reads (for example "Tensil Labs"), then fix the spelling back in `captions.srt` and `words.json`. Burned-in captions and `caption.md` always keep the right spelling.
+- Write numbers as words in the script ("fourteen days").
+- Ask Emeka to listen once before the final mix, because Claude can't hear audio.
+
+### 3a. AI talking clips in Google Vids
+
+1. In Vids, open **AI video** (the "AI video clip" panel), choose **Create**, and add **one** photo of Emeka from the Brand Assets Drive folder as `@Image1`. Use the same photo for every clip of one video so his clothes match, and a different photo from one video to the next. Don't keep reusing the white-shirt photo.
+2. Write one prompt per scene: vertical 9:16, camera still, medium close-up, the exact line in quotes, a warm Nigerian English accent, only his voice, no music, and no on-screen text, captions or logos. Clips are 10 seconds, and the panel shows how many seconds of generation are left.
+3. Insert each clip into its own scene, in order. Make muted B-roll in the same panel with no photo attached.
+4. **File > Export to Drive.** The exported MP4 carries Vids' captions as a subtitle track: `ffmpeg -i export.mp4 -map 0:s:0 captions.srt`. Check that every scene has lines. Vids only captions clips it has transcribed, so time any gaps from the pauses in the audio (`ffmpeg -af silencedetect=noise=-35dB:d=0.3`).
+5. The Drive connector downloads files up to 10 MB, so export a long video in parts of about 30 seconds (delete the other scenes, export, then undo).
+
+### 3c. Voice-over with a Vids preset voice (last fallback)
+
+1. New portrait vid, **Voiceover** panel. Type the whole script into one scene and pick the voice. Feron and Zemi (English, Cape Town, low pitch) suit TensilLabs; to compare two voices, put the same script in a second scene with the other voice.
+2. Turn on captions (any style), then **File > Export to Drive**.
+3. Take **only the audio and the captions** from the export: `ffmpeg -i export.mp4 -vn -ac 1 voice.wav` and `ffmpeg -i export.mp4 -map 0:s:0 captions.srt`. The Vids picture is a blank white page: never use it in the video. The graphics, B-roll and captions are ours, laid over this voice.
+4. Read the captions: if Vids heard "Tensi Labs" or a wrong name, the voice probably said it unclearly, so pick the other voice or respell the word in the script. Ask Emeka to listen once before the final mix, because Claude can't hear audio.
+   - **Spell for the voice, not the eye.** Short words get misread: Vids said "Ma" as "My" and needed "Mah". Respell the word only in the text the voice reads. The burned-in captions, the `.srt` you display and `caption.md` keep the right spelling, so fix the word in the `.srt` after timing from it.
+   - **No subtitle track in the export** (often after changing the voice; `ffprobe export.mp4` shows no subtitle stream): pick a different caption style in Vids, then export again.
+5. Time every scene from these captions and the pauses in the voice (section "Timing").
+
+Do not use voice-cloning or text-to-speech sites whose model licence is non-commercial (for example F5-TTS or E2-TTS demo spaces). Never clone anyone's voice without their written permission.
+
+### Timing: why picture and voice never drift
+
+Every scene, caption and sound effect is placed on the moment a word is **actually said in the final voice file**, not on the script. With an ElevenLabs voice-over from `scripts/elevenlabs-voice.mjs`, the timings come with the audio (`words.json` and `captions.srt`), word by word, so nothing else is needed. Otherwise the kit times the words with Whisper, or takes a caption file from ElevenLabs Speech to Text, Google Vids, CapCut or YouTube (`"subtitles": "captions.srt"` in `video.json`). Rules:
+
+- Time from the **final** voice-over. If it is re-recorded, trimmed or sped up, delete `words.json` and build again.
+- Never stretch or trim the voice inside the kit after timing.
+- If a caption file and Whisper disagree, trust Whisper for timing and the checked script for spelling. ElevenLabs' own `words.json` beats both.
+- The voice-over's caption file (`captions.srt` from `scripts/elevenlabs-voice.mjs`, ElevenLabs Speech to Text, or Vids' own captions when the video is put together in Vids) is the timing guide for scene changes, transitions and sound effects. Never time captions, effects or cuts from the script text or by script, or the voice and picture drift.
+
+## 4. Visuals: which tool for which part
+
+Cheapest and most on-brand first. Move down only when the one above can't do it.
+
+| Need | Tool |
+|---|---|
+| Text, lists, numbers, prices, captions, transitions, end card, logo | **Video kit scenes** (code). Always; never ask an AI tool to draw text or the logo |
+| Icons and simple diagrams | **SVG** in an `svg` scene (world icons and simple line art drawn in code) |
+| The product | **Real screenshots or screen recordings** of a demo workspace with made-up names, in `image` (`frame: "phone"` or `"card"`) or `video` scenes. Never real customer data |
+| People, offices, Lagos streets, hands on phones | **AI B-roll**: Google Vids or Gemini first, then other tools. Google Flow only for **muted** B-roll, if nothing else works: strip its audio. No text, captions, logos or app screens in the prompt. 4 to 8 second clips, saved as MP4 in the project folder. In Vids (Emeka's Chrome), make each clip in its own scene with the AI video panel, then export just those scenes (delete the others, export, undo). **Check every clip is portrait** with `ffprobe` (height greater than width) before you use it: Vids can return a landscape clip even when the vid is Portrait. Make it again, or crop the centre to 9:16 only if nothing important is lost |
+| A hero still (3D, illustration) | ChatGPT image, then Gemini. Picture only; add any words in the kit |
+| Music and sound effects | Only from the Drive sound library (section 6a), or a sound added from Instagram or TikTok's own library when posting. Never generated in code, never a track that isn't licensed for business use |
+
+**Which browser:** Emeka's Chrome (Claude in Chrome) for anything signed in: Google Vids, Gemini, Veo, ChatGPT, Meta Business Suite, TikTok Studio, LinkedIn, X. Claude's own browser for public research and free tools. If a site shows a bot check or sign-in, stop and ask Emeka (as in `tensillabs-social`). ElevenLabs works in Claude's own browser (sign in with Google as the TensilLabs account), but files downloaded there don't reach the workspace: use the API route, or Emeka's Chrome for a download.
+
+## 5. Build
+
+1. Put the voice-over, screenshots, B-roll, and the music and effects picked from the Drive sound library (section 6a) in `projects/<slug>/`.
+2. Write `video.json`. Start from `projects/example/video.json`. Give each scene a `cue` phrase from the script so it lands on the word. Change scene every 2 to 5 seconds; a scene longer than 6 seconds needs movement (list items on cues, a screen recording, B-roll).
+3. `npm run video -- projects/<slug> --draft` and read what it prints. Fix every "Check these" line: usually a cue that was not heard.
+4. Open `projects/<slug>/words.json` and check names and numbers. Fix with `npm run timings -- … --fix "wrong=Right"`, then build again.
+5. Look at every still in `out/frames/` (use the Read tool on the PNGs), then the full render: `npm run video -- projects/<slug>`.
+
+**Fallback renderer.** Where the kit can't run, render the same scenes with Python: an SVG per frame (CairoSVG, with the brand fonts from `public/fonts` converted to TTF), composited over the talking clips and B-roll and piped to ffmpeg at 1080x1920, 30 fps. Mix the voice, the library music ducked under it (`sidechaincompress`) and the library effects with ffmpeg, then normalise to -14 LUFS with peaks under -1.5 dBTP.
+
+## 6. Captions and sound
+
+- **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
+- **The orange caption word doesn't count as the frame's one orange highlight.** It moves with the voice and sits in the caption bar, apart from the scene. Only the word being said is orange; every other caption word is white. The scene above keeps its own one orange highlight. The fallback renderer follows the same rule.
+- **Sound effects are quiet accents** from the Drive library: soft whoosh on transitions, tick or pop on list items, riser into the end card, all at volume 0.16 or lower (the kit caps them at 0.4). Place them on the times in the voice-over's `captions.srt` (section 3b). Not on every cut; never louder than the voice.
+- **Never make music or effects in code.** Synthesised sound is not good enough. If the library has nothing that fits, leave that sound out and tell Emeka what to add.
+- **Music is quiet.** The library tracks are mastered loud (some at -5 LUFS, louder than a voice), so never use a track at its own level. The kit measures the track and the voice and sets the music 12 dB under the voice in pauses and 20 dB under while someone speaks, ramping smoothly. Don't raise it. In Google Vids, CapCut or any other editor, set the music track to about 10 to 15% volume and lower it further under speech. If the music is noticeable while someone talks, it is too loud.
+- The kit sets the final loudness to -14 LUFS with peaks under -1.5 dBFS. If `check-audio` complains, fix the levels, don't post.
+
+### 6a. The Drive sound library
+
+All music and sound effects come from Emeka's own library in the TensilLabs **Brand Assets** Drive folder, so the same good sounds are reused across videos. `video-kit/sound-library.json` lists every file with its folder, length and, for effects, `hitMs` (when its loudest moment comes). Pick from that list first.
+
+- **Ready to use:** effects are trimmed (no silence at either end) and peak at -3 dBFS; music is levelled to -20 LUFS with peaks under -2 dBTP, and long tracks are cut to 3 minutes with a fade.
+- **Getting the files:** download the `Music` and `SFX` folders into `~/tensillabs-sound-library/` keeping the folder names (Drive connector, or Emeka's Chrome), then give file names in `video.json`. The kit copies what it uses into the render.
+- **Adding sounds:** Emeka drops new files in Drive; before using them, trim and level them the same way and add them to `sound-library.json`.
+- **Never in the public repo.** Pixabay's licence lets us use the sounds in our videos but not share the files themselves, so the files stay in Drive and only their names go on GitHub.
+
+- **Music/** subfolders by use: `Ads`, `Explainer`, `Teaching`, `Product-demo`, `Promo-upbeat`, `Calm`, `Festive`.
+- **SFX/** subfolders by kind: `Whoosh`, `Pop-click`, `Ding-notification`, `Riser`, `Impact`, `UI-typing`, `Swipe`.
+- File names say what the sound is: `kind-or-use-mood-source-id`, for example `explainer-inspiring-corporate-strings-loop-pixabay-590933.mp3` or `whoosh-soft-short-pixabay-230554.wav`. The number is the Pixabay ID, so the original can always be found again.
+- Each file under 10 MB, the most the Drive connector downloads (MP3 for music, short WAV or MP3 for effects).
+- Only sounds licensed for business use on social media and ads (for example Pixabay, Mixkit, YouTube Audio Library where its terms allow, or bought tracks). Note the source and licence link in `Music/LICENSES` or the file's Drive description.
+- Find files with the Drive connector (search the folder by title), download them into `projects/<slug>/`, and name the files used in the hand-over. Never pick a sound Emeka hasn't added to the library.
+
+## 7. The ask at the end (one per video)
+
+| Video | Ask |
+|---|---|
+| Useful tips (most videos) | "Save this" or "Send this to your HR lead". Saves and shares grow reach |
+| Product or offer | "Start your free trial: link in bio" |
+| A free guide or template | "Comment LEAVE and we'll send it". **Only once automatic replies are set up** (Instagram's own auto-reply or ManyChat, set up by Emeka). Until then, use "link in bio" |
+
+Put the ask on the end card (`ask`) and in the caption. Never more than one ask, never "like, comment, share and follow".
+
+## 8. Checks before handing over
+
+- [ ] Hook shown and said in the first 1.5 seconds; on-screen text matches the voice.
+- [ ] Every claim and price true today (`tensillabs-facts`); no payment-pain angle; only live features.
+- [ ] Brand: right fonts, one orange highlight per scene (the orange word in the captions doesn't count), original logo on the end card, no AI-drawn text, no real customer data.
+- [ ] Every line passes the open-loops check (section 2); every B-roll clip is portrait.
+- [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, right 230px clear).
+- [ ] Captions spell TensilLabs and numbers correctly.
+- [ ] `check-audio` says OK; the voice is clearly louder than music and effects.
+- [ ] Music and effects come from the Drive sound library; nothing generated in code; no Vids white frames in the picture.
+- [ ] One ask; the post caption is written with `ig-caption` and checked with `ig-human` (or by hand if it isn't installed; say so).
+- [ ] Draft voice not used in the final version. The voice is Emeka's own or an ElevenLabs brand voice (Bill by default, Lauren where the script says female), made on a plan with a commercial licence.
+
+Hand Emeka the MP4, two or three stills, the caption and the planned post time, and wait for approval before scheduling (`tensillabs-social` section 8).
+
+**Getting the MP4 to Drive.** The Drive connector uploads files up to about 7.5 MB, which is too small for most finished reels. Upload the cover, stills and `caption.md` with the connector, and ask Emeka to drag the full MP4 into the post's Drive folder (give him the file and the folder). Don't shrink the reel to fit. If the month folder ("TensilLabs social posts / January 2027") isn't there yet, create it. Save the project folder (without `out/`) so the video can be remade.
