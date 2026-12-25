@@ -162,8 +162,8 @@ Weak posts come from writing in a vacuum. Before making any post, look at what i
 
 1. Run `ig-viral` for the post's pillar and topic. Use Instagram, TikTok and YouTube Shorts search and hashtags for the topic (for example "staff resumption", "leave request", "small business Nigeria", "office WhatsApp group").
 2. Pick the 5 to 10 posts from the last 30 days that beat their own account's usual numbers by the most (views against that account's median, not raw views). A big account's average post is not a signal.
-3. Get the words with the transcript tool (section 2, Free web tools), check sounds and hashtags in TikTok Creative Center, check search demand in Google Trends, and look at niche brands' long-running ads in the Meta Ad Library.
-4. For each, write down: the hook (first 2 seconds, words and on-screen text), the hook formula, length, format, how the idea is shown, the call to action, and what the comments are saying.
+3. Get the words with the transcript tool (section 2, Free web tools). **Make transcripts in Emeka's own Chrome** (saveto.ai's Instagram transcript generator works there; Claude's own browser is refused by it and by supadata.ai). If a "verify you are human" box appears in his Chrome, it is his to tick: tell him and carry on with other work. Many creators also put the full script in the caption, so read that first. Then check sounds and hashtags in TikTok Creative Center, check search demand in Google Trends, and look at niche brands' long-running ads in the Meta Ad Library.
+4. For each, write down: the hook (first 2 seconds, words and on-screen text) and its layers, the hook formula, length, format (and which of the faceless formats in `tensillabs-video` section 2a it matches), how often something new appears on screen, whether a headline stays on screen, how the idea is shown, the call to action, the comments-to-likes ratio, and what the comments are saying. Compare each reel with that account's own median, not with raw views. The full method is in `creator-study.md` next to this skill.
 5. Decide what our post should borrow: a structure, a hook formula, a pacing. **Never** their words, footage, audio or design.
 6. Add the findings to the **Viral Content Research & Creative Intelligence** note under the date, and link the 2 or 3 best references in the post's task.
 
@@ -179,12 +179,13 @@ Before a post goes to **In review**, score it. Every line must pass, or you fix 
 
 | Check | Pass means |
 |---|---|
-| Hook | `ig-reel` hook score is 8/10 or more (`hookscore.py` if the pack is installed, otherwise scored by hand), and it would stop the scroll of an SME owner in 2 seconds with the sound off |
+| Hook | `ig-reel` hook score is 8/10 or more (`hookscore.py` if the pack is installed, otherwise scored by hand), it has at least three of the five hook layers in `tensillabs-video` section 2 (problem, bold claim, payoff, number, real proof), it opens on the viewer and not on our name, and it would stop the scroll of an SME owner in 2 seconds with the sound off. Write two hook versions and keep the stronger |
 | Open loops | Every beat answers the last "wait, what?" or opens a new one, and the last loop closes before the ask (`tensillabs-video` section 2) |
 | Evidence | Based on at least one current niche reference from section 5, named in the task |
 | One idea | The whole post makes one point that you can say in one sentence |
 | Specific | Real situations, real Naira figures, named roles ("your HR lead"), not general advice anyone could post |
 | Value | The viewer learns, laughs or feels seen even if they never buy. Not an ad in disguise unless the task says Offer |
+| Motion and proof | Something new on screen at least every 1.5 seconds, a headline bar on screen the whole time, and the picture shows the claim happening (live app, building diagram). No still image under a voice (`tensillabs-video` section 2) |
 | Problem and payoff | Shows how TensilLabs solves a real problem or makes or saves money, not a feature list |
 | Ending | Ends on a quotable line, then one soft call to action |
 | Looks | Passes the brand check (7.6) and the contrast checker, sharp at full size, text readable on a phone, nothing in the unsafe zones |
@@ -221,7 +222,7 @@ Order of tools, cheapest and most on-brand first:
    - Hook in the first 2 seconds, in words and on screen.
    - Open loops on every beat: each line answers the last question or opens the next, and the last loop closes before the ask (`tensillabs-video` section 2).
    - Every B-roll clip portrait (check with `ffprobe`); a landscape clip is remade or cropped (`tensillabs-video` section 4).
-   - Keep text inside the safe zone: nothing above 230px from the top, nothing below 1440px, and keep the right 230px clear (the app's buttons sit there).
+   - Keep text inside the safe zone: nothing above 230px from the top, nothing below 1440px, and keep the right 230px clear from 800px down (the app's buttons sit there). Centre things on the true middle (x = 540), not on the middle of the safe zone.
    - Burn in captions; most people watch with the sound off. The kit's captions are on-brand and highlight each word as it is said.
    - Length: 15 to 45 seconds unless the script says otherwise. YouTube Shorts must be 3 minutes or less; keep ours under 60 seconds.
    - Music and sound effects only from the Drive sound library in Brand Assets (`tensillabs-video` section 6a), or a sound from the platform's own library added in the app at upload. Never code-made sound, never a copyrighted track in the file. Sound effects stay quiet (see `tensillabs-video` section 6).
@@ -342,6 +343,8 @@ If a platform has no TensilLabs account, or you cannot reach it, skip it, tell E
 ## 11. Learning loop
 
 - **48 hours after each post:** record views, likes, comments, shares, saves, follows and average watch time from each platform's own analytics, in the task and in the Content Performance & Learning Log. Where the platform shows them, also record Instagram's skip rate and shares, TikTok's completion rate and YouTube's "viewed vs swiped away". Leave a field blank or write "not shown" rather than guess. Copy the best comment word for word, and write one lesson.
+- **The hook gate.** On YouTube, a Short where fewer than 60% "viewed" (vs swiped away) had a failed hook, whatever its views (`viral-youtube-shorts`: under ~60% tends to flop, 70 to 90% tends to break out). On Instagram, a high skip rate means the same (`viral-instagram-reels` insights). Write which hook layers it had in the log, and change the hook, not the topic, on the next one.
+- **Mix.** At most one in three reels is a product ad (Offer or "just killed"). The rest teach, tell a story or give an opinion, as `strategy/pillars-and-calendar.md` plans. Check the next two weeks of scheduled reels against this every Monday.
 - **A post below the median:** run that platform's diagnose mode (`viral-instagram-reels`, `viral-tiktok-content` or `viral-youtube-shorts`) on the numbers you recorded, and make its most likely cause the lesson. `ig-audit` uses these on Monday.
 - **Every Monday (30 minutes):**
   - `ig-audit` on last week, from the log only.
