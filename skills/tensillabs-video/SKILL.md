@@ -17,6 +17,21 @@ The engine is the **video kit** in this repo (`video-kit/`, Remotion). Read its 
 
 If the `tensillabs` plugin isn't installed where you're running, read the skills straight from the GitHub repo; that's expected in cloud sessions.
 
+**Emeka's standing rules for every video** (his words, Dec 2026; these beat anything else in this skill):
+
+- He approves the script before any video is made.
+- Voices: ElevenLabs, only Bill (`TyAD2ntJFdDReoa55SLn`, the default) or the female voice `wcxHjmDxxWpJJnP7rNHh` (section 3).
+- Never Google Flow for a clip with a voice; Flow only for muted B-roll.
+- Centre on the true middle of the frame (x = 540), never shifted left.
+- Logo once on the end card (never the logo and the separate icon together), and a new end card design each reel.
+- Music and effects only from the Drive sound library; change the background music from reel to reel rather than reusing one track.
+- Infographics are detailed, never plain, with the real product icons and logos (the TensilLabs world icons, WhatsApp, the competitor's logo).
+- "Just killed" reels show the competitor's logo or icon and plain name on screen ("Zoho", not "Zoho People") and how TensilLabs replaces it.
+- TensilLabs is for teams of any size, big companies included; never frame it as only for small teams.
+- Vary the source photos of Emeka from the Brand Assets folder; don't keep reusing the white-shirt photo.
+- X is out for now (account suspended, Dec 2026): no X versions or X steps until Emeka says otherwise.
+- Review every cut yourself and improve it before handing it over.
+
 **Check the kit is complete.** If `video-kit/scripts` or `video-kit/src` is missing in your copy, pull the repo again; if they are still missing, use the fallback renderer in section 5 and tell Emeka.
 
 ## 1. Pick the route
@@ -31,12 +46,39 @@ If the `tensillabs` plugin isn't installed where you're running, read the skills
 ## 2. Script (before anything is made)
 
 - 20 to 40 seconds, one idea. The hook is said **and** shown in the first 1.5 seconds; no logo intro.
+- **Build the hook in layers.** Pick the `ig-reel` formula first, then stack layers on it until it has at least three of these five. Each layer gives the scroller one more reason to stop:
+  1. **The viewer's problem or topic**, in their words ("Who's off on Friday?"), never our name. The first spoken word and the first on-screen word are about the viewer. Don't open on "TensilLabs".
+  2. **A bold claim** ("the one fix", "the cheapest way").
+  3. **The payoff for them**: what they get or stop losing ("so nobody double-books a client again").
+  4. **A number**: staff, naira, days, tabs ("five apps", "₦45,000 for ten staff").
+  5. **Proof**: why they should believe it. Only real proof: a price checked today in `tensillabs-facts`, a test Emeka actually ran, a screen from the live app. Never invent a test, a customer or a result.
+  Add **immediacy** ("in two minutes", "before Monday") where it is true. Example: "How to approve leave" (one layer) becomes "Five leave requests buried in the group chat? Approve them all from one calendar, for ₦4,500 a person" (problem, number, payoff, checked price as proof).
+- **Something moves in the first frame.** A face talking, a hand, a card sliding in, a screen changing. No still photo, empty background or slow fade in the first second.
+- **Faceless is fine; static is not.** A reel needs no face, but it needs motion and proof on screen from the first frame to the last: a new element (word, chip, card, cursor, screen change) at least every 1.5 seconds, and the picture showing the claim happening (the live app doing it, a diagram building, a number counting). Never a still photo under a voice. Pick one of the three faceless formats in section 2a before writing.
+- **A headline bar stays on screen the whole reel**: two short lines at the top, inside the safe zone (y 230 to about 420), naming the topic or the payoff, with one word highlighted (orange) or set in italic. Late joiners on mute must know what the reel is about from any frame.
+- **Product reels are tricks, not announcements.** Frame the product as something the viewer can do ("Here's how to see who's off on Friday without asking anyone"), then show the live app doing it. Never open on "TensilLabs" or "introducing".
+- **Competitor reels ("just killed")** open on the viewer's pain with the competitor named and shown ("Paying for Zoho People and Zoho Projects separately?"); "TensilLabs just killed …" comes after it, not as the first words.
 - Write it as spoken British English, short sentences, numbers as words ("fourteen days"), because the voice reads it.
 - Mark scene changes in the script with `[scene: …]` notes and the voice with `[voice: male]` or `[voice: female]` (section 3); the voice tools ignore anything in square brackets.
 - **Open loops on every beat.** Each line answers the question the last one raised, or opens a new one ("wait, what?"). Close the last loop before the ask, so the ending pays off and never feels like clickbait. Read the script beat by beat and fix any line that does neither.
 - One ask at the end (section 7). Only live features and checked prices (`tensillabs-facts`).
 - Check the script against the platform skills it's going to: `viral-tiktok-content`, `viral-youtube-shorts` and `viral-instagram-reels` (first 3 seconds, on-screen hook for sound-off viewers, a last beat that loops back). Where they differ from this skill, this skill wins.
-- Save it as `projects/<slug>/script.txt`. Emeka approves the script before production.
+- Save it as `projects/<slug>/script.txt`. **Emeka approves the script before any video is made**, every time; send him the script with the format, the headline bar text and the hook layers marked, and make nothing until he says yes.
+
+### 2a. Faceless formats (from the 25 Dec creator study)
+
+Full recipes, timings and checklists: `faceless-formats.md` next to this skill; the evidence is in `content-system/research/faceless-creators-2026-12-25.md`. Use one format per reel and keep its template the same from reel to reel, so we test hooks, not designs.
+
+| Format | Built like | Best for | Visuals |
+|---|---|---|---|
+| **A. Kinetic-type opinion** | 20 to 30 s voice (Bill) over animated type on white or near-black: words land on the beat, pill chips stack, a hand-drawn orange circle snaps round the key word | Opinions and one-line truths about work ("A busy team isn't a productive team") | Video kit text scenes only; brand fonts; one orange accent; product icons where a world is named |
+| **B. Screen on a desk** | The live TensilLabs app (demo workspace, made-up names) composited onto a monitor or laptop in a desk scene, with the headline bar on top | Product tricks and "just killed" reels: show the app doing the job | Real screen recording + an AI or stock desk B-roll plate (no text in the plate); cursor and clicks visible |
+| **C. Motion-diagram framework** | A named framework in three or four numbered steps; the top two-thirds builds the diagram step by step, the bottom third is B-roll, Emeka's own clip or an AI clip of him | Teaching (leave, onboarding, Monday meetings) | Kit diagrams with real product icons; step numbers; one example per step |
+
+Name the framework when you can ("the Friday Rule", "the three-board week"); a name gives viewers something to repeat and comment.
+
+**Hook templates (Emeka's list, 25 Dec).** Start from one, then add layers until it has three. Use one only when it is true, and never invent a test, result or customer to fit it:
+"I tested this for 30 days so you don't have to" · "Most people quit right before X starts working" · "This is the mistake I see in every X" · "Watch this before you spend another naira on X" · "The fastest way to X isn't what you think" · "This is what X looks like when it's done properly" · "I wish someone showed me this before I started X" · "If you ever wondered why X, this is for you" · "The three words that change how I X" · "The difference between X and Y is one small thing". TensilLabs versions of each are in the study file.
 
 ## 3. Voice-over
 
@@ -139,6 +181,15 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 
 **Fallback renderer.** Where the kit can't run, render the same scenes with Python: an SVG per frame (CairoSVG, with the brand fonts from `public/fonts` converted to TTF), composited over the talking clips and B-roll and piped to ffmpeg at 1080x1920, 30 fps. Mix the voice, the library music ducked under it (`sidechaincompress`) and the library effects with ffmpeg, then normalise to -14 LUFS with peaks under -1.5 dBTP.
 
+**Layout: centre on the true middle.**
+- Anything centred (a headline, a card, an icon, the end card) is centred on **x = 540**, the middle of the frame, with the same margin on both sides. Never centre in the middle of the safe zone (x = 445 or 455): that pushes every scene left, and people notice.
+- The like, comment and share buttons cover only the **lower right**: x past 850, from y = 800 down. Above y = 800 the right side is as free as the left. In that lower band a centred block stays up to 572 px wide so it clears the buttons; if it must be wider, slide it left only as far as it needs. The kit's `centeredX` and `placementStyle` in `src/brand/position.ts` do this; the fallback renderer uses `CX = 540` and the same rule.
+- Left-aligned scenes (the kit's default, starting at x = 72) stay left-aligned; this rule is only about things that are centred.
+
+**End card: the logo once, and a new design each time.**
+- Use the full logo (mark and wordmark together) once. Don't put the mark on its own next to it or above it; that is the logo twice.
+- Before building the end card, look at the end cards of the last two reels (their stills in the Drive post folders, or `content-system/video/`) and change the design: layout, background (dark or light), how the ask is shown and how it animates. Keep one ask, the logo and tensillabs.com.
+
 ## 6. Captions and sound
 
 - **Captions stay on** in the finished video: most people watch muted. The kit's captions use the brand fonts, highlight the word being said in orange and sit inside the safe zone, above the app buttons. They are also the timing map the scenes follow. Turn them off only for a video with no speech.
@@ -171,16 +222,20 @@ All music and sound effects come from Emeka's own library in the TensilLabs **Br
 | Useful tips (most videos) | "Save this" or "Send this to your HR lead". Saves and shares grow reach |
 | Product or offer | "Start your free trial: link in bio" |
 | A free guide or template | "Comment LEAVE and we'll send it". **Only once automatic replies are set up** (Instagram's own auto-reply or ManyChat, set up by Emeka). Until then, use "link in bio" |
+| Opinion (format A) | No spoken ask; the quotable last line is the ending. One soft line in the caption ("Send this to the person who needs it") |
 
-Put the ask on the end card (`ask`) and in the caption. Never more than one ask, never "like, comment, share and follow".
+Put the ask on the end card (`ask`) and in the caption. The comment-keyword ask is what made the studied creators' comments match or beat their likes (Kallaway 31.8K comments on 33.1K likes; Edita 9.2K on 5.2K), so remind Emeka in the hand-over that it is waiting on an automatic reply. Never more than one ask, never "like, comment, share and follow".
 
 ## 8. Checks before handing over
 
-- [ ] Hook shown and said in the first 1.5 seconds; on-screen text matches the voice.
+- [ ] Hook shown and said in the first 1.5 seconds; on-screen text matches the voice; at least three hook layers (section 2); opens on the viewer, not our name; something moves in the first frame.
+- [ ] One faceless format from section 2a, kept to its template; the headline bar is on screen from first frame to last; no frame holds still for more than 1.5 seconds; the picture shows the claim happening.
+- [ ] Script approved by Emeka before anything was made.
 - [ ] Every claim and price true today (`tensillabs-facts`); no payment-pain angle; only live features.
-- [ ] Brand: right fonts, one orange highlight per scene (the orange word in the captions doesn't count), original logo on the end card, no AI-drawn text, no real customer data.
+- [ ] Brand: right fonts, one orange highlight per scene (the orange word in the captions doesn't count), original logo once on the end card (no separate mark beside it), no AI-drawn text, no real customer data.
+- [ ] Centred things sit on x = 540, not left of it; the end card's design differs from the last two reels'.
 - [ ] Every line passes the open-loops check (section 2); every B-roll clip is portrait.
-- [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, right 230px clear).
+- [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, and the right 230px clear from y=800 down, where the app buttons sit).
 - [ ] Captions spell TensilLabs and numbers correctly.
 - [ ] `check-audio` says OK; the voice is clearly louder than music and effects.
 - [ ] Music and effects come from the Drive sound library; nothing generated in code; no Vids white frames in the picture.
