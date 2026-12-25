@@ -5,7 +5,7 @@ import { z } from "zod";
 import { colorsSchema, resolveColors } from "../brand/colors";
 import { ensureBrandFonts } from "../brand/fonts";
 import { enter, exit, seconds } from "../brand/motion";
-import { safeInsets, safeWidth } from "../brand/position";
+import { centeredX, safeInsets } from "../brand/position";
 import { brand, fonts, frame as reel, legibleShadow } from "../brand/tokens";
 import { Pill } from "./Pill";
 
@@ -57,16 +57,14 @@ export const ModuleChips = (props: ModuleChipsProps) => {
     <AbsoluteFill style={{ backgroundColor: "transparent" }}>
       <div
         style={{
-          position: "absolute",
-          left: safeInsets.left,
-          width: safeWidth,
+          ...centeredX(true).style,
           bottom: safeInsets.bottom + props.raise,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: 20,
           opacity: leaving,
-          transform: `translateY(${interpolate(leaving, [0, 1], [16, 0])}px)`,
+          transform: `${centeredX(true).shift} translateY(${interpolate(leaving, [0, 1], [16, 0])}px)`,
         }}
       >
         {props.eyebrow ? (
