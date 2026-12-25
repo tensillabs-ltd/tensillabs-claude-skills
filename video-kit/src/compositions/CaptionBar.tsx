@@ -4,7 +4,7 @@ import { z } from "zod";
 import { ensureBrandFonts } from "../brand/fonts";
 import { enter, exit, seconds } from "../brand/motion";
 import { colorsSchema, resolveColors } from "../brand/colors";
-import { safeInsets, safeZone } from "../brand/position";
+import { centeredX, safeInsets, safeZone } from "../brand/position";
 import { fonts, frame as reel, legibleShadow } from "../brand/tokens";
 import { splitEmphasis } from "../brand/Emphasis";
 
@@ -97,14 +97,12 @@ const Line = ({ line, props }: { line: TimedLine; props: CaptionBarProps }) => {
   return (
     <div
       style={{
-        position: "absolute",
-        left: safeInsets.left,
-        right: safeInsets.right,
+        ...centeredX(true).style,
         bottom,
         display: "flex",
         justifyContent: "center",
         opacity: visibility,
-        transform: `translateY(${interpolate(inProgress, [0, 1], [22, 0])}px)`,
+        transform: `${centeredX(true).shift} translateY(${interpolate(inProgress, [0, 1], [22, 0])}px)`,
       }}
     >
       <div
