@@ -35,7 +35,9 @@ Every text element stays inside the area the Instagram and TikTok interface neve
 
 - nothing above **y = 230**
 - nothing below **y = 1440**
-- the right **230 px** stays clear (the like, comment and share buttons)
+- the right **230 px** stays clear from **y = 800** down (the like, comment and share buttons sit only in the lower right)
+
+Centred overlays (captions, chips, centred stickers) sit on **x = 540**, the true middle of the frame. Below y = 800 a centred overlay stays centred up to 572 px wide and slides left only as far as it must to clear the buttons (`centeredX` in `src/brand/position.ts`).
 
 Positions are measured inside that zone, with 24 px extra so the soft shadows stay inside too. `offsetX` / `offsetY` nudge an element from its anchor; keep nudges small so it stays in the zone.
 
