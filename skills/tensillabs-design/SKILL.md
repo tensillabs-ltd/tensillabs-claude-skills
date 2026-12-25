@@ -31,7 +31,7 @@ Logos, the mark, world icons, world badges and the X and LinkedIn banners are in
 | Use | Size | Notes |
 |---|---|---|
 | Instagram and LinkedIn post, carousel slide | 1080×1350 (4:5) | Carousels 5 to 10 slides; LinkedIn carousels as one PDF |
-| Reel, Short, TikTok, Story | 1080×1920 (9:16) | Safe zone: nothing above y=230 or below y=1440, right 230px clear |
+| Reel, Short, TikTok, Story | 1080×1920 (9:16) | Safe zone: nothing above y=230 or below y=1440, right 230px clear from y=800 down (app buttons). Centre things on x=540, the true middle |
 | Reel cover | 1080×1920 | Title inside the centre 1080×1350 so it works on the grid |
 | X image | 1600×900 or the 4:5 post | |
 | Link share card (OG) | 1200×630 | |
