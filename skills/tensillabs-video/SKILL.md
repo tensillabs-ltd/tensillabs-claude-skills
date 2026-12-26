@@ -25,7 +25,7 @@ If the `tensillabs` plugin isn't installed where you're running, read the skills
 - Centre on the true middle of the frame (x = 540), never shifted left.
 - Logo once on the end card (never the logo and the separate icon together), and a new end card design each reel.
 - Music and effects only from the Drive sound library; change the background music from reel to reel rather than reusing one track.
-- Infographics are detailed, never plain, with the real product icons and logos (the TensilLabs world icons, WhatsApp, the competitor's logo).
+- Infographics are detailed, never plain, with the real product icons and logos (the TensilLabs world icons, WhatsApp, the competitor's logo), and always designed with the UI UX Pro Max skill (section 4a). Keep the brand fonts.
 - "Just killed" reels show the competitor's logo or icon and plain name on screen ("Zoho", not "Zoho People") and how TensilLabs replaces it.
 - TensilLabs is for teams of any size, big companies included; never frame it as only for small teams.
 - Vary the source photos of Emeka from the Brand Assets folder; don't keep reusing the white-shirt photo.
@@ -171,6 +171,17 @@ Cheapest and most on-brand first. Move down only when the one above can't do it.
 
 **Which browser:** Emeka's Chrome (Claude in Chrome) for anything signed in: Google Vids, Gemini, Veo, ChatGPT, Meta Business Suite, TikTok Studio, LinkedIn, X. Claude's own browser for public research and free tools. If a site shows a bot check or sign-in, stop and ask Emeka (as in `tensillabs-social`). ElevenLabs works in Claude's own browser (sign in with Google as the TensilLabs account), but files downloaded there don't reach the workspace: use the API route, or Emeka's Chrome for a download.
 
+### 4a. Infographics with UI UX Pro Max (Emeka's rule, 26 Dec 2026)
+
+Every infographic in a reel (app screens, boards, calendars, charts, chat mock-ups) is designed with the UI UX Pro Max skill: github.com/nextlevelbuilder/ui-ux-pro-max-skill, folder `.claude/skills/ui-ux-pro-max`. Emeka's words: "Always use that skill for the info graphics".
+
+1. Get it: clone the repo (or use an installed copy) and run its search tool from that folder: `python3 -I scripts/search.py "B2B SaaS ERP team productivity HR" --design-system -p "TensilLabs" --density 7`. Add `--domain chart`, `--domain ux` or `--domain icons` searches for the scene in hand.
+2. What it gave TensilLabs (26 Dec): app-shell layout (left rail with the world icons, breadcrumb and search bar, a stats strip, then the board or table), flat style with one soft shadow on the window only, slate neutrals (background #F8FAFC, text #1E293B, muted #E9EFF8, borders #E2E8F0), orange as the accent, status shown by colour plus words ("Late 2d", "Sick"), a gauge or bullet chart for a result against a target.
+3. Keep the brand: Schibsted Grotesk and Geist stay (the skill suggests Plus Jakarta Sans; don't switch). One orange highlight per scene still holds.
+4. Phone legibility: nothing inside an app screen smaller than about 16px on the 1080 frame; labels 18 to 22px. Fewer, larger elements beat a crowded screen.
+5. Callouts: an orange pill with a short line to the thing it explains; never draw a line across cards or text.
+6. Before handing over, run its pre-delivery checks that apply to video: contrast 4.5:1 for text, no emoji as icons, no colour-only meaning, items stagger in 30 to 50 ms apart, exits faster than entrances.
+
 ## 5. Build
 
 1. Put the voice-over, screenshots, B-roll, and the music and effects picked from the Drive sound library (section 6a) in `projects/<slug>/`.
@@ -234,6 +245,7 @@ Put the ask on the end card (`ask`) and in the caption. The comment-keyword ask 
 - [ ] Every claim and price true today (`tensillabs-facts`); no payment-pain angle; only live features.
 - [ ] Brand: right fonts, one orange highlight per scene (the orange word in the captions doesn't count), original logo once on the end card (no separate mark beside it), no AI-drawn text, no real customer data.
 - [ ] Centred things sit on x = 540, not left of it; the end card's design differs from the last two reels'.
+- [ ] Infographics designed with UI UX Pro Max (section 4a): real world icons, app-shell detail, nothing under about 16px, status in words as well as colour, callout lines clear of cards.
 - [ ] Every line passes the open-loops check (section 2); every B-roll clip is portrait.
 - [ ] Everything readable inside the safe zone (no text above y=230 or below y=1440, and the right 230px clear from y=800 down, where the app buttons sit).
 - [ ] Captions spell TensilLabs and numbers correctly.
