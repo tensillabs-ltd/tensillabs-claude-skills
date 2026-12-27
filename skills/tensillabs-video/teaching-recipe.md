@@ -26,7 +26,7 @@ Use this format for the education reels (Emeka's 70% education / 20% AI problem-
 
 - Every beat answers the last one or opens a new question (the open-loops rule in SKILL.md section 2).
 - Real research only: find and read the study first, keep the claim as narrow as the study ("about twice as much", "around 50 hours"), and put a small source line on screen (author or university and year).
-- No app screen before beat 8 in a teaching reel. At most a 2-3 second app moment under the soft line.
+- No app screen before beat 8 in a teaching reel. At most a 3-4 second app moment under the soft line.
 
 ## 3. The ask: a tag or a send, not a follow
 
@@ -34,15 +34,24 @@ Use this format for the education reels (Emeka's 70% education / 20% AI problem-
 - Caption: one or two lines, then the steps written out as a short numbered list, then the tag ask. No "link in bio" on education reels.
 - Pin our own comment with a keyword ask once auto-replies exist ("Comment TEAM for the checklist"); until then, pin a one-line "Running a team? TensilLabs keeps leave, tasks and chat in one place."
 
-## 4. The picture
+## 4. The picture: TensilLabs branding, never the studied account's look
 
-- One simple world kept the same from reel to reel: flat characters at desks, an org chart, a meeting table, one accent colour (TensilLabs orange) on white, with black for contrast. Real product icons where a world is named (section 4a of SKILL.md still applies to any app screen or chart).
-- The headline bar (SKILL.md section 2) names the scene from the first frame and stays the whole reel, e.g. "Your best person just quit." with one word in orange.
-- Captions: one short phrase at a time, centred low in the safe zone, the key word in an orange box.
-- Something new every 2 seconds: zoom into the diagram, a person pops in, a line draws, a number counts.
-- At the study (about 60% through), flip the background from white to black for a few seconds: a pattern break right where attention dips.
-- Simple charts only: two bars ("Alone vs Together"), a grid of 52 ticks ("52 weeks").
-- Last frame echoes the first frame, changed by the lesson (the same org chart, now with the cross lines), so the loop back to the start feels natural.
+Emeka, 27 Dec 2026: "I never asked you to copy their style." The first format D cuts were drawn in a flat cartoon office world copied from the studied account, and he rejected all four. Take the structure from section 2 only. Every frame stays in the TensilLabs house style from SKILL.md (section 4a infographics, built with the UI UX Pro Max skill).
+
+- Look: light glass style. Background #F8FAFC with soft blue and orange blobs and a faint grid; white glass cards with a thin border and soft shadow; text #1E293B; blue #2563EB for structure, TensilLabs orange #EA580C for the one word or number that matters. No flat cartoon characters, no hand-drawn office world, no black-on-white sketch look.
+- Every scene is a detailed infographic, not a single shape: a real-looking card or app panel (resignation notice, meeting invite, exit-interview form, leave calendar, study card with sample size and year) with avatars, names, labels, small icons and numbers. Use the real TensilLabs product icons (People, Projects, Calendar, Team chat, AI, Admin) and real brand icons where a tool is named.
+- Hook: one real stock clip (Vids/Getty b-roll, Expand video to fill) inside a glass card, with a small card sliding over it that carries the story (e.g. "Resignation received"). Stock clip only in the hook; the rest is built infographics.
+- Eyebrow pill above the headline ("THE STUDY", "CHECK THIS", "THIS WEEK") names the beat; the headline changes per beat and keeps one word in orange.
+- Captions: one short phrase at a time in a white pill near y 1340, the word being said in orange.
+- Something new every 2 seconds, and no card or panel ever sits empty: rows, avatars, bars and numbers are on screen within half a second of the card. Check every cut with review frames.
+- The study beat gets a study card: who, how many people, the year, the result as a big number or simple bar, and a source line under it.
+- Beat 8 may show a 3-4 second TensilLabs app panel (People profile, task list, leave calendar). The end card is new each reel, echoes the hook's world changed by the lesson, shows the logo once, the tag ask, and a "Link in bio" pill.
+- Safe area as in SKILL.md: centred on x 540, content between y 230 and 1240, and from y 800 down nothing right of x 850.
+
+### Music
+
+- Background music comes only from the brand assets Drive folder, a different track from the last reel.
+- Never use "calm-ambient-space" (Calm folder): it has a voice-over in it (Emeka caught it in D3, 27 Dec 2026). Claude can't hear audio, so tracks are picked by name only; when a new track is used, ask Emeka to listen for voices before posting.
 
 ## 5. Posting
 
@@ -55,4 +64,5 @@ Use this format for the education reels (Emeka's 70% education / 20% AI problem-
 - [ ] All eight beats present; TensilLabs only in the last line; no app screen before it.
 - [ ] Study is real, read today, claim no wider than the study, source line on screen.
 - [ ] Ask is a tag or a send, in the caption and on the end card.
-- [ ] Headline in the first frame, phrase captions with the key word boxed, a change every 2 s, colour flip at the study, last frame echoes the first.
+- [ ] TensilLabs glass style and real icons in every frame (no copied look), headline with one orange word, phrase captions with the said word in orange, a change every 2 s, no empty cards, end card echoes the hook with the logo once.
+- [ ] Music is a new track from the brand folder, never calm-ambient-space.
