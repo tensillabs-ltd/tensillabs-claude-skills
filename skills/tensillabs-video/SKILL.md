@@ -45,7 +45,7 @@ If the `tensillabs` plugin isn't installed where you're running, read the skills
 
 ## 2. Script (before anything is made)
 
-- 20 to 40 seconds, one idea. The hook is said **and** shown in the first 1.5 seconds; no logo intro.
+- 20 to 40 seconds, one idea (format D teaching reels may run 35 to 55 seconds; Emeka is fine with longer teaching videos). The hook is said **and** shown in the first 1.5 seconds; no logo intro.
 - **Build the hook in layers.** Pick the `ig-reel` formula first, then stack layers on it until it has at least three of these five. Each layer gives the scroller one more reason to stop:
   1. **The viewer's problem or topic**, in their words ("Who's off on Friday?"), never our name. The first spoken word and the first on-screen word are about the viewer. Don't open on "TensilLabs".
   2. **A bold claim** ("the one fix", "the cheapest way").
@@ -74,11 +74,21 @@ Full recipes, timings and checklists: `faceless-formats.md` next to this skill; 
 | **A. Kinetic-type opinion** | 20 to 30 s voice (Bill) over animated type on white or near-black: words land on the beat, pill chips stack, a hand-drawn orange circle snaps round the key word | Opinions and one-line truths about work ("A busy team isn't a productive team") | Video kit text scenes only; brand fonts; one orange accent; product icons where a world is named |
 | **B. Screen on a desk** | The live TensilLabs app (demo workspace, made-up names) composited onto a monitor or laptop in a desk scene, with the headline bar on top | Product tricks and "just killed" reels: show the app doing the job | Real screen recording + an AI or stock desk B-roll plate (no text in the plate); cursor and clicks visible |
 | **C. Motion-diagram framework** | A named framework in three or four numbered steps; the top two-thirds builds the diagram step by step, the bottom third is B-roll, Emeka's own clip or an AI clip of him | Teaching (leave, onboarding, Monday meetings) | Kit diagrams with real product icons; step numbers; one example per step |
+| **D. Story-study teaching reel** | 35 to 55 s voice (Bill) over a simple drawn office world: scene hook, the usual fix failing, a turn, one reframe picture, a real named study, a mirror on the viewer, one to three steps, TensilLabs in the last line only | Education reels (the 70%): quitting, meetings, credit, leave, onboarding | Flat characters, org charts and desks on white with one orange accent, a black flip at the study, phrase captions with the key word boxed, last frame echoing the first. Full recipe: `teaching-recipe.md`
 
 Name the framework when you can ("the Friday Rule", "the three-board week"); a name gives viewers something to repeat and comment.
 
 **Hook templates (Emeka's list, 25 Dec).** Start from one, then add layers until it has three. Use one only when it is true, and never invent a test, result or customer to fit it:
 "I tested this for 30 days so you don't have to" · "Most people quit right before X starts working" · "This is the mistake I see in every X" · "Watch this before you spend another naira on X" · "The fastest way to X isn't what you think" · "This is what X looks like when it's done properly" · "I wish someone showed me this before I started X" · "If you ever wondered why X, this is for you" · "The three words that change how I X" · "The difference between X and Y is one small thing". TensilLabs versions of each are in the study file.
+
+### 2b. Story-study teaching reels (from the 27 Dec study)
+
+An event company's 1.5-day-old Instagram account got 176K views and 1,030 shares on one reel with 466 followers; its niche reels got 1-2K. The hit was a pain every boss and every staff member knows (the best person quitting), taught with a reframe and a real study, with the brand only in the last five words and a tag ask in the caption. For education reels, use format D and follow `teaching-recipe.md` next to this skill (evidence and transcripts: `content-system/research/corpevents-theomnifirm-2026-12-27.md`).
+
+- Pick a pain bosses and staff both recognise, in any country, over a software topic; topics where the two sides disagree travel furthest.
+- In a teaching reel, no app screen and no TensilLabs before the last line.
+- Use only studies you have found and read; keep the claim as narrow as the study and put a small source line on screen.
+- When one reel beats the account's median by 5x or more, make the next two or three on the same pain.
 
 ## 3. Voice-over
 
@@ -230,6 +240,7 @@ All music and sound effects come from Emeka's own library in the TensilLabs **Br
 
 | Video | Ask |
 |---|---|
+| Teaching, format D | "Tag the manager who needs this" or "Send this to your HR". No "link in bio". Tags and sends carried the studied reel past its followers |
 | Useful tips (most videos) | "Save this" or "Send this to your HR lead". Saves and shares grow reach |
 | Product or offer | "Start your free trial: link in bio" |
 | A free guide or template | "Comment LEAVE and we'll send it". **Only once automatic replies are set up** (Instagram's own auto-reply or ManyChat, set up by Emeka). Until then, use "link in bio" |
@@ -241,6 +252,7 @@ Put the ask on the end card (`ask`) and in the caption. The comment-keyword ask 
 
 - [ ] Hook shown and said in the first 1.5 seconds; on-screen text matches the voice; at least three hook layers (section 2); opens on the viewer, not our name; something moves in the first frame.
 - [ ] One faceless format from section 2a, kept to its template; the headline bar is on screen from first frame to last; no frame holds still for more than 1.5 seconds; the picture shows the claim happening.
+- [ ] Format D reels pass the checks in `teaching-recipe.md`: a pain bosses and staff share, all eight beats, TensilLabs only in the last line, a real study with its source on screen, a tag or send ask.
 - [ ] Script approved by Emeka before anything was made.
 - [ ] Every claim and price true today (`tensillabs-facts`); no payment-pain angle; only live features.
 - [ ] Brand: right fonts, one orange highlight per scene (the orange word in the captions doesn't count), original logo once on the end card (no separate mark beside it), no AI-drawn text, no real customer data.
